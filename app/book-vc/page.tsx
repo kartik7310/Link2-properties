@@ -16,23 +16,25 @@ const page = () => {
     const [userType, setUserType] = useState("Buyer");
 
     return (
-        <div>
-            <div className="bg-gray-50 pb-16">
+        <div className='bg-gray-50'>
+            <div className="bg-gray-50 pb-8">
                 <HeroSection />
             </div>
-            <div>
+            <div className='bg-gray-50'>
                 {/* HEADER */}
-                <div className="mb-6">
+                <div>
+                    <div className='bg-gray-50 flex flex-col justify-center'>
 
-                    <h1 className="text-2xl font-semibold text-gray-800">
-                        Book Live Video Call with Skyline Heights
-                    </h1>
+                        <h1 className="text-3xl font-semibold text-blue-900 font-bold ml-16">
+                            Book Live Video Call with Skyline Heights
+                        </h1>
 
-                    <p className="text-gray-500 text-sm mt-1">
-                        Schedule a direct video meeting with Skyline Heights representative.
-                    </p>
+                        <p className="text-gray-500 text-sm mt-1 ml-16">
+                            Schedule a direct video meeting with Skyline Heights representative.
+                        </p>
+                    </div>
 
-                    <div className="max-w-7xl mx-auto px-6 mt-8">
+                    <div className="max-w-7xl mx-auto px-6 mt-6">
                         <BookingWidget
                             dates={dates}
                             times={times}
