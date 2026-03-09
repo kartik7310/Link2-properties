@@ -1,0 +1,87 @@
+import Image from "next/image";
+import { Building2, Landmark, DollarSign } from "lucide-react";
+
+const features = [
+  {
+    icon: <Building2 className="text-purple-600" size={28} />,
+    title: "Property Management",
+    desc: "Lorem ipsum dolor sit amet consectetur adipisicing elit. Fugit perspiciatis adipisci quas facere a!",
+  },
+  {
+    icon: <Landmark className="text-purple-600" size={28} />,
+    title: "Mortgage Services",
+    desc: "Lorem ipsum dolor sit amet consectetur adipisicing elit. Fugit perspiciatis adipisci quas facere a!",
+  },
+  {
+    icon: <DollarSign className="text-purple-600" size={28} />,
+    title: "Financing made easy",
+    desc: "Lorem ipsum dolor sit amet consectetur adipisicing elit. Fugit perspiciatis adipisci quas facere a!",
+  },
+];
+
+export default function WhyChooseSection() {
+  return (
+    <section className="w-full py-20 px-16 bg-white">
+      <div className="flex gap-12 items-center">
+
+        {/* Left — 2 images */}
+        <div className="relative w-1/2 flex-shrink-0 h-[500px]">
+          {/* Back image — building */}
+          <div className="absolute top-0 left-0 w-[55%] h-[85%] rounded-2xl overflow-hidden shadow-lg">
+            <Image
+              src="/why-choose-img-1.jpg"
+              alt="Building"
+              fill
+              className="object-cover"
+            />
+          </div>
+          {/* Front image — people */}
+          <div className="absolute bottom-0 right-0 w-[65%] h-[75%] rounded-2xl overflow-hidden shadow-xl border-4 border-white">
+            <Image
+              src="/why-choose-img-2.jpg"
+              alt="People"
+              fill
+              className="object-cover"
+            />
+          </div>
+          {/* Home icon circle */}
+          <div className="absolute bottom-[18%] left-[30%] z-10 w-16 h-16 bg-white rounded-full shadow-xl flex items-center justify-center">
+            <Building2 className="text-purple-600" size={28} />
+          </div>
+        </div>
+
+        {/* Right — text */}
+        <div className="w-1/2">
+          <p className="text-purple-600 font-semibold text-sm mb-2">Why choose us</p>
+          <h2 className="text-4xl font-black text-gray-900 leading-tight mb-3">
+            We Bring Your Dream Homes to Reality
+          </h2>
+          <p className="text-gray-400 text-sm mb-8">
+            We offer perfect real estate services
+          </p>
+
+          {/* Features */}
+          <div className="flex flex-col gap-6">
+            {features.map((feature, i) => (
+              <div key={i}>
+                <div className="flex gap-4 items-start">
+                  <div className="w-12 h-12 rounded-xl bg-purple-50 flex items-center justify-center flex-shrink-0">
+                    {feature.icon}
+                  </div>
+                  <div>
+                    <h3 className="font-bold text-gray-900 mb-1">{feature.title}</h3>
+                    <p className="text-gray-500 text-sm leading-relaxed">{feature.desc}</p>
+                  </div>
+                </div>
+                {i < features.length - 1 && (
+                  <hr className="mt-6 border-gray-100" />
+                )}
+              </div>
+            ))}
+          </div>
+        </div>
+
+      </div>
+    </section>
+  );
+}
