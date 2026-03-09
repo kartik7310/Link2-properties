@@ -11,15 +11,15 @@ import Navbar from "@/components/Navbar";
 export default function Home() {
   return (
     <main className="min-h-screen bg-white">
-      <Navbar/>
+
       <HeroSection />
       <CitiesSection />
       <WhyChooseSection />
-      <SearchProperty/>
+      <SearchProperty />
       <FeaturedProperties />
-      <FacilitiesSection/>
-      <PropertiesSection/>
-      <StatsCounterSection/>
+      <FacilitiesSection />
+      <PropertiesSection />
+      <StatsCounterSection />
 
     </main>
   );
