@@ -1,6 +1,8 @@
 
 import CompareGrid from "./_components/CompareGrid"
 import { projects } from "../mock-data/mockComparePropertiesData"
+import { AddCompareProjectModal } from "./_components/AddCompareProjectModal"
+import { Button } from "@/components/ui/button"
 
 export default function ComparePage() {
 
@@ -26,9 +28,11 @@ export default function ComparePage() {
 
             <div className="flex justify-center mt-6">
 
-                <button className="text-blue-600">
-                    + Add More Projects
-                </button>
+                <AddCompareProjectModal>
+                    <Button variant="link" className="text-blue-600 cursor-pointer">
+                        + Add More Projects
+                    </Button>
+                </AddCompareProjectModal>
 
             </div>
 
