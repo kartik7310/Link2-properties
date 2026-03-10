@@ -24,7 +24,9 @@ export default function RootLayout({
       <body className={`${inter.className} antialiased`}>
 
         <Navbar />
-        {children}
+        <div className="mt-17">
+          {children}
+        </div>
 
       </body>
     </html>

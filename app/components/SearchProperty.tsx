@@ -9,9 +9,9 @@ export default function SearchProperty() {
   const [budget, setBudget] = useState("");
 
   return (
-    <section className="w-full px-16 py-16 bg-white">
+    <section className="w-full px-8 md:px-14 py-12 md:py-16 bg-white">
       <div
-        className="relative w-full rounded-3xl overflow-hidden p-10"
+        className="relative w-full rounded-2xl md:rounded-3xl overflow-hidden p-6 md:p-10"
         style={{ backgroundColor: "#6B6BF5" }}
       >
         {/* Background building image */}
@@ -31,12 +31,12 @@ export default function SearchProperty() {
           </h2>
 
           {/* Search bar */}
-          <div className="bg-white/20 backdrop-blur-sm rounded-2xl p-6">
-            <div className="flex items-end gap-4">
+          <div className="bg-white/20 backdrop-blur-sm rounded-2xl p-4 md:p-6">
+            <div className="flex flex-col lg:flex-row lg:items-end gap-3 md:gap-4">
 
               {/* Location */}
-              <div className="flex-1">
-                <label className="text-white/80 text-sm font-medium mb-2 block">
+              <div className="w-full lg:flex-1">
+                <label className="text-white/80 text-sm font-medium mb-1.5 block">
                   Location
                 </label>
                 <div className="relative">
@@ -50,13 +50,13 @@ export default function SearchProperty() {
                       <option key={city} value={city}>{city}</option>
                     ))}
                   </select>
-                  <span className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none">▼</span>
+                  <span className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none text-[10px]">▼</span>
                 </div>
               </div>
 
               {/* Property Type */}
-              <div className="flex-1">
-                <label className="text-white/80 text-sm font-medium mb-2 block">
+              <div className="w-full lg:flex-1">
+                <label className="text-white/80 text-sm font-medium mb-1.5 block">
                   Property Type
                 </label>
                 <div className="relative">
@@ -70,13 +70,13 @@ export default function SearchProperty() {
                       <option key={type} value={type}>{type}</option>
                     ))}
                   </select>
-                  <span className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none">▼</span>
+                  <span className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none text-[10px]">▼</span>
                 </div>
               </div>
 
               {/* Budget */}
-              <div className="flex-1">
-                <label className="text-white/80 text-sm font-medium mb-2 block">
+              <div className="w-full lg:flex-1">
+                <label className="text-white/80 text-sm font-medium mb-1.5 block">
                   Price
                 </label>
                 <div className="relative">
@@ -90,12 +90,12 @@ export default function SearchProperty() {
                       <option key={b} value={b}>{b}</option>
                     ))}
                   </select>
-                  <span className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none">▼</span>
+                  <span className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none text-[10px]">▼</span>
                 </div>
               </div>
 
               {/* Search Button */}
-              <button className="flex items-center gap-2 bg-gray-900 hover:bg-gray-800 text-white font-semibold px-7 py-3 rounded-xl transition-colors whitespace-nowrap">
+              <button className="flex items-center justify-center gap-2 bg-gray-900 hover:bg-gray-800 text-white font-semibold px-7 py-3 rounded-xl transition-colors whitespace-nowrap w-full lg:w-auto mt-2 lg:mt-0">
                 <Search size={18} />
                 Search
               </button>

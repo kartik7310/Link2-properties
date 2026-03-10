@@ -21,11 +21,11 @@ const features = [
 
 export default function WhyChooseSection() {
   return (
-    <section className="w-full py-20 px-16 bg-white">
-      <div className="flex gap-12 items-center">
+    <section className="w-full py-12 md:py-20 px-6 md:px-16 bg-white">
+      <div className="flex flex-col lg:flex-row gap-12 items-center">
 
         {/* Left — 2 images */}
-        <div className="relative w-1/2 flex-shrink-0 h-[500px]">
+        <div className="relative w-full lg:w-1/2 flex-shrink-0 h-[350px] md:h-[500px]">
           {/* Back image — building */}
           <div className="absolute top-0 left-0 w-[55%] h-[85%] rounded-2xl overflow-hidden shadow-lg">
             <Image
@@ -51,9 +51,9 @@ export default function WhyChooseSection() {
         </div>
 
         {/* Right — text */}
-        <div className="w-1/2">
+        <div className="w-full lg:w-1/2">
           <p className="text-purple-600 font-semibold text-sm mb-2">Why choose us</p>
-          <h2 className="text-4xl font-black text-gray-900 leading-tight mb-3">
+          <h2 className="text-3xl md:text-4xl font-black text-gray-900 leading-tight mb-3">
             We Bring Your Dream Homes to Reality
           </h2>
           <p className="text-gray-400 text-sm mb-8">

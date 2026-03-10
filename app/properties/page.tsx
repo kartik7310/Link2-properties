@@ -11,20 +11,9 @@ const ITEMS_PER_PAGE = 9;
 
 export default function PropertiesPage() {
     const [currentPage, setCurrentPage] = useState(1);
-
-    // TODO: Replace with API call
-    // When backend is ready:
-    // const [properties, setProperties] = useState([]);
-    // useEffect(() => {
-    //   fetch(`/api/properties?page=${currentPage}&city=${city}&type=${type}&budget=${budget}`)
-    //     .then(r => r.json()).then(data => setProperties(data.results));
-    // }, [currentPage, filters]);
-
-    // Mock: show 9 items per page (repeat data for demo)
     const displayProperties = allProperties.slice(0, ITEMS_PER_PAGE);
 
     function handleFilter(filters: any) {
-        // TODO: Apply filters and call API
         setCurrentPage(1);
         console.log("Filters:", filters);
     }
@@ -35,7 +24,7 @@ export default function PropertiesPage() {
     }
 
     return (
-        <main className="min-h-screen bg-white">
+        <main className="min-h-screen bg-white mt-17">
 
             {/* Breadcrumb bar */}
             <Breadcrumb

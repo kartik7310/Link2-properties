@@ -1,5 +1,4 @@
 "use client";
-import { useState } from "react";
 import { motion } from "framer-motion";
 import { Hammer, Sofa, Building2, MapPin } from "lucide-react";
 
@@ -11,61 +10,35 @@ const statCards = [
 ];
 
 export default function StatsCounterSection() {
-  // State to track which circle is active
-  const [activeId, setActiveId] = useState(1);
-
   return (
-    <section className="py-24 bg-white px-6 md:px-20 overflow-hidden">
-      <div className="max-w-7xl mx-auto flex items-center justify-center -space-x-10 lg:-space-x-16">
+    <section className="py-16 md:py-24 bg-white px-3 md:px-20 -mt-20">
+      <div className="max-w-7xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-6 place-items-center">
         {statCards.map((card) => {
           const IconComponent = card.icon;
-          const isActive = activeId === card.id;
 
           return (
             <motion.div
               key={card.id}
-              onClick={() => setActiveId(card.id)}
-              layout // Smooth layout transition
-              initial={false}
-              animate={{
-                scale: isActive ? 1.1 : 1,
-                zIndex: isActive ? 10 : 1,
-              }}
-              className={`relative flex flex-col items-center justify-center rounded-full cursor-pointer transition-all duration-500
-                ${isActive 
-                  ? "w-72 h-72 lg:w-80 lg:h-80 bg-[#f0ebff] shadow-2xl border-transparent" 
-                  : "w-64 h-64 lg:w-72 lg:h-72 bg-white border border-gray-100 shadow-sm hover:border-purple-200"
-                }`}
+              className="w-44 h-44 sm:w-52 sm:h-52 lg:w-64 lg:h-64
+              flex flex-col items-center justify-center
+              rounded-full bg-white border border-gray-100
+              hover:bg-blue-500
+              cursor-pointer transition-colors duration-300"
             >
-              {/* Icon Container */}
-              <div className={`p-3 rounded-full mb-4 transition-colors duration-300 ${isActive ? "bg-white" : "bg-purple-50"}`}>
-                <IconComponent 
-                  className={`transition-colors duration-300 ${isActive ? "text-purple-600" : "text-purple-400"}`} 
-                  size={isActive ? 38 : 30}
-                />
+              {/* Icon */}
+              <div className="p-3 rounded-full mb-4 bg-blue-50">
+                <IconComponent className="text-blue-500" size={30} />
               </div>
-              
-              {/* Stats Value */}
-              <motion.h3 
-                className={`font-[900] leading-none transition-colors duration-300
-                  ${isActive ? "text-5xl text-gray-900" : "text-4xl text-gray-400"}`}
-              >
+
+              {/* Value */}
+              <h3 className="text-3xl sm:text-4xl font-black text-gray-900">
                 {card.value}
-              </motion.h3>
-              
+              </h3>
+
               {/* Label */}
-              <p className={`text-[11px] font-bold tracking-[0.1em] uppercase mt-2 text-center transition-colors duration-300
-                 ${isActive ? "text-purple-600" : "text-gray-400"}`}>
+              <p className="text-[11px] font-bold tracking-[0.1em] uppercase mt-2 text-gray-500 text-center">
                 {card.label}
               </p>
-
-              {/* Background Glow for Active State */}
-              {isActive && (
-                <motion.div 
-                  layoutId="glow"
-                  className="absolute inset-0 rounded-full bg-purple-600/5 blur-xl -z-10"
-                />
-              )}
             </motion.div>
           );
         })}

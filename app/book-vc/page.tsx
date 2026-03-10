@@ -16,7 +16,7 @@ const page = () => {
     const [userType, setUserType] = useState("Buyer");
 
     return (
-        <div className='bg-gray-50'>
+        <div className='bg-gray-50 mt-17'>
             <div className="bg-gray-50 pb-8">
                 <HeroSection />
             </div>
