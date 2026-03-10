@@ -33,7 +33,7 @@ export default function HeroSection() {
     const active = featuredProjects[current];
 
     return (
-        <section className="relative w-full h-[700px] bg-gray-900 overflow-hidden">
+        <section className="relative w-full h-[500px] md:h-[700px] bg-gray-900 overflow-hidden">
 
             {/* Background image — right to left */}
             {featuredProjects.map((project, i) => (
@@ -46,7 +46,7 @@ export default function HeroSection() {
             <div className="absolute inset-0 bg-gradient-to-r from-black/75 via-black/40 to-transparent z-10" />
 
             {/* Watermark */}
-            <div className="absolute inset-0 z-10 flex items-center justify-center pointer-events-none overflow-hidden">
+            <div className="absolute inset-0 z-10 hidden md:flex items-center justify-center pointer-events-none overflow-hidden">
                 <span
                     className="font-black select-none whitespace-nowrap"
                     style={{
@@ -62,7 +62,7 @@ export default function HeroSection() {
             </div>
 
             {/* Text — bottom to top */}
-            <div className="relative z-20 flex flex-col justify-center h-full px-16 max-w-2xl pt-20">
+            <div className="relative z-20 flex flex-col justify-center h-full px-6 md:px-16 max-w-2xl pt-10 md:pt-20">
                 <p
                     key={`badge-${key}`}
                     className="text-purple-300 text-sm font-semibold tracking-widest uppercase mb-3 animate-slideUp"
@@ -72,7 +72,7 @@ export default function HeroSection() {
                 </p>
                 <h1
                     key={`h1-${key}`}
-                    className="text-white text-6xl font-black leading-tight mb-5 animate-slideUp"
+                    className="text-white text-4xl md:text-6xl font-black leading-tight mb-5 animate-slideUp"
                     style={{ animationDelay: "150ms" }}
                 >
                     Top Notch Living Space For Life
@@ -101,7 +101,7 @@ export default function HeroSection() {
 
             {/* YouTube Circle — bottom to top */}
             <div
-                className="absolute right-24 top-1/2 -translate-y-1/2 z-20 animate-slideUp"
+                className="absolute right-24 top-1/2 -translate-y-1/2 z-20 hidden lg:block animate-slideUp"
                 style={{ animationDelay: "500ms" }}
             >
                 <a href={YOUTUBE_URL} target="_blank" rel="noopener noreferrer">
@@ -122,16 +122,16 @@ export default function HeroSection() {
             </div>
 
             {/* Bottom bar */}
-            <div className="absolute bottom-0 left-0 right-0 z-20 flex items-center justify-between px-16 py-5 bg-black/30 backdrop-blur-sm">
+            <div className="absolute bottom-0 left-0 right-0 z-20 flex items-center justify-between px-6 md:px-16 py-5 bg-black/30 backdrop-blur-sm">
 
                 {/* Left — left to right */}
                 <div
                     key={`project-${key}`}
-                    className="text-white animate-slideRight"
+                    className="text-white animate-slideRight hidden sm:block"
                     style={{ animationDelay: "0ms" }}
                 >
                     <p className="text-gray-400 text-xs">Featured Project</p>
-                    <p className="font-bold text-lg">{active.name}</p>
+                    <p className="font-bold text-base md:text-lg">{active.name}</p>
                 </div>
 
                 {/* Center — dots */}

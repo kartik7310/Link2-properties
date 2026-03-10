@@ -14,10 +14,10 @@ const cityImages: Record<string, string> = {
 
 export default function CitiesSection() {
   return (
-    <section className="px-16 py-16 bg-white">
-      <div className="flex items-start justify-between mb-10">
+    <section className="px-6 md:px-16 py-16 bg-white">
+      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between mb-10 gap-6">
         <div>
-          <h2 className="text-3xl font-black text-gray-900">
+          <h2 className="text-2xl md:text-3xl font-black text-gray-900">
             Find Properties in These Cities
           </h2>
           <p className="text-gray-400 text-sm mt-1">
@@ -26,13 +26,13 @@ export default function CitiesSection() {
         </div>
         <Link
           href="/properties"
-          className="bg-purple-600 hover:bg-purple-700 text-white font-semibold px-6 py-3 rounded-full text-sm transition-colors"
+          className="bg-purple-600 hover:bg-purple-700 text-white font-semibold px-6 py-3 rounded-full text-sm transition-colors text-center w-full sm:w-auto"
         >
           See All Properties
         </Link>
       </div>
 
-      <div className="grid grid-cols-4 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {cities.map((city) => (
           <Link
             key={city}

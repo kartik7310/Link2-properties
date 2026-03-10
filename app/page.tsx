@@ -6,7 +6,7 @@ import FeaturedProperties from "./components/FeaturedProperties";
 import FacilitiesSection from "./components/FacilitiesSection";
 import PropertiesSection from "./components/PropertiesSection";
 import StatsCounterSection from "./components/StatsCounterSection";
-import Navbar from "@/components/Navbar";
+
 
 export default function Home() {
   return (

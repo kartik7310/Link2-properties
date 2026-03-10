@@ -25,7 +25,7 @@ export default function FeaturedProperties() {
             <div className="overflow-hidden mb-10">
                 <div className="flex whitespace-nowrap animate-marquee">
                     {[...Array(6)].map((_, i) => (
-                        <span key={i} className="text-white text-5xl font-black tracking-tight mx-4 opacity-90">
+                        <span key={i} className="text-white text-2xl md:text-5xl font-black tracking-tight mx-4 opacity-90">
                             Featured Properties <span className="text-purple-500 mx-2">★</span>
                         </span>
                     ))}
@@ -33,8 +33,8 @@ export default function FeaturedProperties() {
             </div>
 
             {/* Cards + Arrows */}
-            <div className="relative px-16">
-                <div className="flex gap-6">
+            <div className="relative px-6 md:px-16">
+                <div className="flex flex-col lg:flex-row gap-6">
                     {visibleProperties.map((property, i) => (
                         <div
                             key={property.id}
@@ -90,7 +90,7 @@ export default function FeaturedProperties() {
                 </div>
 
                 {/* Up/Down arrows */}
-                <div className="absolute -right-2 top-1/2 -translate-y-1/2 flex flex-col gap-3">
+                <div className="absolute -right-2 top-1/2 -translate-y-1/2 hidden lg:flex flex-col gap-3">
                     <button
                         onClick={goUp}
                         disabled={startIndex === 0}

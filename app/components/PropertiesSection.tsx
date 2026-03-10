@@ -27,23 +27,22 @@ export default function PropertiesSection() {
           <span className="text-purple-600 font-bold tracking-widest uppercase text-[12px]">
             Our Properties
           </span>
-          <h2 className="text-3xl md:text-4xl font-black mt-3 text-gray-900">
+          <h2 className="text-2xl md:text-4xl font-black mt-3 text-gray-900">
             We Bring Dream Homes To Reality
           </h2>
         </div>
 
         {/* Tabs / Filters */}
-        <div className="flex justify-center gap-4 mb-16">
-          <div className="bg-white p-2 rounded-full shadow-sm flex gap-2 border border-gray-100">
+        <div className="flex justify-center gap-4 mb-12 md:mb-16 overflow-x-auto pb-4 md:pb-0 scrollbar-hide">
+          <div className="bg-white p-2 rounded-full shadow-sm flex gap-2 border border-gray-100 flex-nowrap whitespace-nowrap">
             {tabs.map((tab) => (
               <button
                 key={tab.id}
                 onClick={() => setActiveTab(tab.id)}
-                className={`flex items-center gap-2 px-6 py-2.5 rounded-full text-sm font-bold transition-all duration-300 ${
-                  activeTab === tab.id
+                className={`flex items-center gap-2 px-6 py-2.5 rounded-full text-sm font-bold transition-all duration-300 ${activeTab === tab.id
                     ? "bg-[#000b21] text-white shadow-lg scale-105"
                     : "text-gray-500 hover:bg-gray-50"
-                }`}
+                  }`}
               >
                 <span className="text-xs">{tab.icon}</span> {tab.label}
               </button>
@@ -52,7 +51,7 @@ export default function PropertiesSection() {
         </div>
 
         {/* Property Grid with Animation Key */}
-        <div 
+        <div
           key={activeTab} // Key change hone par poora grid re-animate hoga
           className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 animate-in fade-in slide-in-from-bottom-4 duration-700"
         >
