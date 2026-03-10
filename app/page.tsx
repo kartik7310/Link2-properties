@@ -6,12 +6,13 @@ import FeaturedProperties from "./components/FeaturedProperties";
 import FacilitiesSection from "./components/FacilitiesSection";
 import PropertiesSection from "./components/PropertiesSection";
 import StatsCounterSection from "./components/StatsCounterSection";
-import Navbar from "@/components/Navbar";
+import Testimonials from "./components/Testimonials";
+import LatestNews from "./components/LatestNews";
 
 export default function Home() {
   return (
     <main className="min-h-screen bg-white">
-      <Navbar/>
+     
       <HeroSection />
       <CitiesSection />
       <WhyChooseSection />
@@ -20,6 +21,8 @@ export default function Home() {
       <FacilitiesSection/>
       <PropertiesSection/>
       <StatsCounterSection/>
+      <Testimonials/>
+      <LatestNews/>
 
     </main>
   );
