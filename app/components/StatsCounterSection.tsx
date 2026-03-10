@@ -11,7 +11,7 @@ const statCards = [
 
 export default function StatsCounterSection() {
   return (
-    <section className="py-16 md:py-24 bg-white px-6 md:px-20 -mt-16">
+    <section className="py-16 md:py-24 bg-white px-3 md:px-20 -mt-20">
       <div className="max-w-7xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-6 place-items-center">
         {statCards.map((card) => {
           const IconComponent = card.icon;

@@ -2,6 +2,7 @@
 import { useState, useMemo } from "react";
 import { Heart, BedDouble, Bath, Square } from "lucide-react";
 import { allProperties } from "../mock-data/mockData2";
+import Link from "next/link";
 
 const tabs = [
   { id: "rent", label: "Rent", icon: "🏠" },
@@ -40,8 +41,8 @@ export default function PropertiesSection() {
                 key={tab.id}
                 onClick={() => setActiveTab(tab.id)}
                 className={`flex items-center gap-2 px-6 py-2.5 rounded-full text-sm font-bold transition-all duration-300 ${activeTab === tab.id
-                    ? "bg-[#000b21] text-white shadow-lg scale-105"
-                    : "text-gray-500 hover:bg-gray-50"
+                  ? "bg-[#000b21] text-white shadow-lg scale-105"
+                  : "text-gray-500 hover:bg-gray-50"
                   }`}
               >
                 <span className="text-xs">{tab.icon}</span> {tab.label}
@@ -110,7 +111,9 @@ export default function PropertiesSection() {
         {/* Footer Button */}
         <div className="mt-16">
           <button className="bg-[#000b21] hover:bg-purple-700 text-white font-bold px-10 py-4 rounded-full transition-all shadow-xl active:scale-95">
-            Browse More Properties
+            <Link href="/properties">
+              Browse More Properties
+            </Link>
           </button>
         </div>
       </div>

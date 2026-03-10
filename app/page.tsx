@@ -6,6 +6,8 @@ import FeaturedProperties from "./components/FeaturedProperties";
 import FacilitiesSection from "./components/FacilitiesSection";
 import PropertiesSection from "./components/PropertiesSection";
 import StatsCounterSection from "./components/StatsCounterSection";
+import TestimonialSection from "./components/TestimonialSection";
+import LatestNews from "./components/LatestNews";
 
 
 export default function Home() {
@@ -20,6 +22,8 @@ export default function Home() {
       <FacilitiesSection />
       <PropertiesSection />
       <StatsCounterSection />
+      <TestimonialSection />
+      <LatestNews />
 
     </main>
   );
