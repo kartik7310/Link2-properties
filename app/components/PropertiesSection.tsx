@@ -40,7 +40,7 @@ export default function PropertiesSection() {
               <button
                 key={tab.id}
                 onClick={() => setActiveTab(tab.id)}
-                className={`flex items-center gap-2 px-6 py-2.5 rounded-full text-sm font-bold transition-all duration-300 ${activeTab === tab.id
+                className={`flex items-center gap-2 px-6 py-2.5 rounded-full text-sm cursor-pointer font-bold transition-all duration-300 ${activeTab === tab.id
                   ? "bg-[#000b21] text-white shadow-lg scale-105"
                   : "text-gray-500 hover:bg-gray-50"
                   }`}
@@ -68,10 +68,10 @@ export default function PropertiesSection() {
                   alt={item.title}
                   className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
                 />
-                <div className="absolute top-4 left-4 bg-purple-600 text-white text-[10px] font-bold px-3 py-1 rounded-md uppercase tracking-wider">
+                <div className="absolute top-4 left-4 bg-purple-600 text-white text-[10px] font-bold px-3  py-1 rounded-md uppercase tracking-wider">
                   {activeTab === 'rent' ? 'For Rent' : activeTab === 'buy' ? 'For Sale' : 'New Listing'}
                 </div>
-                <button className="absolute top-4 right-4 bg-white/90 p-2 rounded-full text-gray-400 hover:text-red-500 transition-colors shadow-md">
+                <button className="absolute top-4 right-4 bg-white/90 p-2 rounded-full cursor-pointer text-gray-400 hover:text-red-500 transition-colors shadow-md">
                   <Heart size={18} />
                 </button>
               </div>
