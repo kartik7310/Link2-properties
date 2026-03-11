@@ -4,12 +4,17 @@ const nextConfig: NextConfig = {
   images: {
     domains: [
       "i.pravatar.cc",
-      "realestics.temptics.com"
+      "realestics.temptics.com",
+      "images.unsplash.com"
     ],
     remotePatterns: [
       {
         protocol: "https",
         hostname: "images.unsplash.com",
+      },
+      {
+        protocol: "https",
+        hostname: "upload.wikimedia.org",
       },
     ],
   },

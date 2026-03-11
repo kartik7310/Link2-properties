@@ -10,6 +10,7 @@ import TestimonialSection from "./components/TestimonialSection";
 import LatestNews from "./components/LatestNews";
 
 
+
 export default function Home() {
   return (
     <main className="min-h-screen bg-white">
@@ -24,6 +25,7 @@ export default function Home() {
       <StatsCounterSection />
       <TestimonialSection />
       <LatestNews />
+
 
     </main>
   );
