@@ -2,16 +2,15 @@ import Link from "next/link";
 import { cities } from "../mock-data/mockData2";
 
 const cityImages: Record<string, string> = {
-  Mumbai: "https://images.unsplash.com/photo-1570168007204-dfb528c6958f?w=80&q=80",
-  Pune: "https://images.unsplash.com/photo-1558618047-3c8c76ca7d13?w=80&q=80",
-  Delhi: "https://images.unsplash.com/photo-1587474260584-136574528ed5?w=80&q=80",
-  Bangalore: "https://images.unsplash.com/photo-1596176530529-78163a4f7af2?w=80&q=80",
-  Chennai: "https://images.unsplash.com/photo-1582510003544-4d00b7f74220?w=80&q=80",
-  Hyderabad: "https://images.unsplash.com/photo-1563448927898-3f4ad8f41a9f?w=80&q=80",
-  Kolkata: "https://images.unsplash.com/photo-1558431382-27e303142255?w=80&q=80",
-  Ahmedabad: "https://images.unsplash.com/photo-1568454537842-d933259bb258?w=80&q=80",
+  Mumbai: "https://images.unsplash.com/photo-1570168007204-dfb528c6958f?w=80&q=80&auto=format&fit=crop",
+  Delhi: "https://images.unsplash.com/photo-1587474260584-136574528ed5?w=80&q=80&auto=format&fit=crop",
+  Bangalore: "https://images.unsplash.com/photo-1596176530529-78163a4f7af2?w=80&q=80&auto=format&fit=crop",
+  Chennai: "https://images.unsplash.com/photo-1582510003544-4d00b7f74220?w=80&q=80&auto=format&fit=crop",
+  Kolkata: "https://images.unsplash.com/photo-1558431382-27e303142255?w=80&q=80&auto=format&fit=crop",
+  Ahmedabad: "https://images.unsplash.com/photo-1568454537842-d933259bb258?w=80&q=80&auto=format&fit=crop",
+  Jaipur: "https://images.unsplash.com/photo-1599661046827-dacff0c0f09a?w=80&q=80&auto=format&fit=crop",
+  Goa: "https://images.unsplash.com/photo-1587922546307-776227941871?w=80&q=80&auto=format&fit=crop",
 };
-
 export default function CitiesSection() {
   return (
     <section className="px-6 md:px-16 py-16 bg-white">

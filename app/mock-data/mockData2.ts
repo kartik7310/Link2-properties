@@ -3,8 +3,14 @@
 // ============================================================
 
 export const cities = [
-    "Mumbai", "Pune", "Delhi", "Bangalore",
-    "Chennai", "Hyderabad", "Kolkata", "Ahmedabad",
+    "Mumbai",
+    "Delhi",
+    "Bangalore",
+    "Chennai",
+    "Kolkata",
+    "Ahmedabad",
+    "Jaipur",
+    "Goa",
 ];
 
 export const propertyTypes = [
