@@ -6,7 +6,7 @@ import PropertyGrid from "./_components/PropertyGrid";
 import Pagination from "./_components/Pagination";
 // import Footer from "../components/Footer";
 
-import { allProperties, TOTAL_PAGES } from "../mock-data/mockPropertyDetilsData.ts";
+import { allProperties, TOTAL_PAGES } from "../../mock-data/mockPropertyDetilsData.ts";
 const ITEMS_PER_PAGE = 9;
 
 export default function PropertiesPage() {

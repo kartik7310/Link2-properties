@@ -1,6 +1,6 @@
 
 import CompareGrid from "./_components/CompareGrid"
-import { projects } from "../mock-data/mockComparePropertiesData"
+import { projects } from "../../mock-data/mockComparePropertiesData"
 import { AddCompareProjectModal } from "./_components/AddCompareProjectModal"
 import { Button } from "@/components/ui/button"
 

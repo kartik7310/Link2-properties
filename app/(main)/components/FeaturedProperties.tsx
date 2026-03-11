@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
 import { Heart, Bed, Bath, Maximize, ChevronUp, ChevronDown } from "lucide-react";
-import { allProperties } from "../mock-data/mockData2";
+import { allProperties } from "../../mock-data/mockData2";
 
 export default function FeaturedProperties() {
     const [startIndex, setStartIndex] = useState(0);
