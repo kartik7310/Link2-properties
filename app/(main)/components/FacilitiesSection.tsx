@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
 import { Check, MoveLeft, MoveRight } from "lucide-react";
-import { allProperties } from "../mock-data/mockData2";
+import { allProperties } from "../../mock-data/mockData2";
 
 export default function FacilitiesSection() {
   // Slider state manage karne ke liye

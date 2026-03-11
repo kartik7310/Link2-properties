@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
 import { Search } from "lucide-react";
-import { cities, propertyTypes, budgets } from "../mock-data/mockData2";
+import { cities, propertyTypes, budgets } from "../../mock-data/mockData2";
 
 export default function SearchProperty() {
   const [location, setLocation] = useState("");

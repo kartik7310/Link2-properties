@@ -19,8 +19,8 @@ export default function PropertyGrid({ properties }: any) {
     return (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
             {properties.map((property: any) => (
-                <Link href={`/properties/${property.id}`}>
-                    <PropertyListingCard key={property.id} property={property} />
+                <Link key={property.id} href={`/properties/${property.id}`}>
+                    <PropertyListingCard property={property} />
                 </Link>
             ))}
         </div>

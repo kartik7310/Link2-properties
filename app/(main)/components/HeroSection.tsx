@@ -2,7 +2,7 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import { ChevronLeft, ChevronRight, Play } from "lucide-react";
-import { featuredProjects } from "../mock-data/mockData2";
+import { featuredProjects } from "../../mock-data/mockData2";
 
 const YOUTUBE_URL = "https://www.youtube.com/watch?v=dQw4w9WgXcQ";
 const AUTO_SLIDE_INTERVAL = 4000;

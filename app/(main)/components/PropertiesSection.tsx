@@ -1,7 +1,7 @@
 "use client";
 import { useState, useMemo } from "react";
 import { Heart, BedDouble, Bath, Square } from "lucide-react";
-import { allProperties } from "../mock-data/mockData2";
+import { allProperties } from "../../mock-data/mockData2";
 import Link from "next/link";
 
 const tabs = [

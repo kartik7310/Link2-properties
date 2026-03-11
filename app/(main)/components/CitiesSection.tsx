@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { cities } from "../mock-data/mockData2";
+import { cities } from "../../mock-data/mockData2";
 
 const cityImages: Record<string, string> = {
   Mumbai: "https://images.unsplash.com/photo-1570168007204-dfb528c6958f?w=80&q=80&auto=format&fit=crop",
