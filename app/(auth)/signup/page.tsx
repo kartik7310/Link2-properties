@@ -3,33 +3,36 @@
 import { useState } from "react"
 import Link from "next/link"
 import { useRouter } from "next/navigation"
-import { Eye, EyeOff, Mail, Lock, User, ShieldCheck, ShoppingBag, Store } from "lucide-react"
+import { Eye, EyeOff, Mail, Lock, User, ShieldCheck, ShoppingBag, Store, Hammer } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Field, FieldLabel, FieldGroup } from "@/components/ui/field"
 import { cn } from "@/lib/utils"
+import { useAuth } from "@/lib/AuthContext"
 
 export default function SignupPage() {
+  const { signup } = useAuth()
   const router = useRouter()
   const [showPassword, setShowPassword] = useState(false)
-  const [role, setRole] = useState<"buyer" | "seller" | "admin">("buyer")
+  const [role, setRole] = useState<"BUYER" | "SELLER" | "BUILDER">("BUYER")
+  const [name, setName] = useState("")
+  const [email, setEmail] = useState("")
+  const [password, setPassword] = useState("")
   const [isLoading, setIsLoading] = useState(false)
+  const [error, setError] = useState("")
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
     setIsLoading(true)
+    setError("")
 
-    // Simulate API call
-    setTimeout(() => {
+    try {
+      await signup({ name, email, password, role })
+    } catch (err: any) {
+      setError(err.message || "Something went wrong. Please try again.")
+    } finally {
       setIsLoading(false)
-      if (role === "buyer") {
-        router.push("/home")
-      } else if (role === "seller") {
-        router.push("/seller-dashboard")
-      } else if (role === "admin") {
-        router.push("/admin-dashboard")
-      }
-    }, 1500)
+    }
   }
 
   return (
@@ -42,14 +45,20 @@ export default function SignupPage() {
 
         <form onSubmit={handleSubmit} className="space-y-6">
           <div className="space-y-4">
+            {error && (
+              <div className="p-3 text-sm text-destructive bg-destructive/10 border border-destructive/20 rounded-xl animate-shake">
+                {error}
+              </div>
+            )}
+
             {/* Role Selection */}
             <FieldGroup className="flex flex-row gap-2">
               <button
                 type="button"
-                onClick={() => setRole("buyer")}
+                onClick={() => setRole("BUYER")}
                 className={cn(
                   "flex-1 flex flex-col items-center justify-center p-3 rounded-xl border transition-all gap-2",
-                  role === "buyer" 
+                  role === "BUYER" 
                     ? "bg-primary text-primary-foreground border-primary shadow-md" 
                     : "bg-background border-border hover:border-primary/50"
                 )}
@@ -59,10 +68,10 @@ export default function SignupPage() {
               </button>
               <button
                 type="button"
-                onClick={() => setRole("seller")}
+                onClick={() => setRole("SELLER")}
                 className={cn(
                   "flex-1 flex flex-col items-center justify-center p-3 rounded-xl border transition-all gap-2",
-                  role === "seller" 
+                  role === "SELLER" 
                     ? "bg-primary text-primary-foreground border-primary shadow-md" 
                     : "bg-background border-border hover:border-primary/50"
                 )}
@@ -72,16 +81,16 @@ export default function SignupPage() {
               </button>
               <button
                 type="button"
-                onClick={() => setRole("admin")}
+                onClick={() => setRole("BUILDER")}
                 className={cn(
                   "flex-1 flex flex-col items-center justify-center p-3 rounded-xl border transition-all gap-2",
-                  role === "admin" 
+                  role === "BUILDER" 
                     ? "bg-primary text-primary-foreground border-primary shadow-md" 
                     : "bg-background border-border hover:border-primary/50"
                 )}
               >
-                <ShieldCheck size={20} />
-                <span className="text-xs font-medium">Admin</span>
+                <Hammer size={20} />
+                <span className="text-xs font-medium">Builder</span>
               </button>
             </FieldGroup>
 
@@ -95,6 +104,8 @@ export default function SignupPage() {
                   placeholder="John Doe" 
                   className="pl-10 h-12 bg-background/50 border-border focus:border-primary transition-all duration-300"
                   required
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
                 />
               </div>
             </Field>
@@ -110,6 +121,8 @@ export default function SignupPage() {
                   placeholder="name@example.com" 
                   className="pl-10 h-12 bg-background/50 border-border focus:border-primary transition-all duration-300"
                   required
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
                 />
               </div>
             </Field>
@@ -125,6 +138,8 @@ export default function SignupPage() {
                   placeholder="••••••••" 
                   className="pl-10 h-12 bg-background/50 border-border focus:border-primary transition-all duration-300"
                   required
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
                 />
                 <button
                   type="button"
