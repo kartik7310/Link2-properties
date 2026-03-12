@@ -5,7 +5,8 @@ const nextConfig: NextConfig = {
     domains: [
       "i.pravatar.cc",
       "realestics.temptics.com",
-      "images.unsplash.com"
+      "images.unsplash.com",
+      "randomuser.me"
     ],
     remotePatterns: [
       {
