@@ -30,7 +30,7 @@ const data = [
 import { UserIcon } from "lucide-react";
 export default function AnalyticsOverview() {
     return (
-        <Card className="w-[420px] rounded-2xl shadow-sm">
+        <Card className="w-full lg:w-[420px] rounded-2xl shadow-sm">
 
             <CardHeader className="pb-2">
                 <CardTitle className="text-lg font-semibold">
@@ -100,7 +100,7 @@ export default function AnalyticsOverview() {
                 </ResponsiveContainer>
 
                 {/* Bottom stats */}
-                <div className="flex justify-between border-t pt-4 mt-4">
+                <div className="flex flex-col sm:flex-row justify-between gap-4 border-t pt-4 mt-4">
 
                     <div className="flex items-center gap-3">
                         <div className="text-blue-500 text-xl">

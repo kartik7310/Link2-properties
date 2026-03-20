@@ -5,7 +5,7 @@ import StatsCard from "./StatsCard";
 
 export default function StatsSection() {
     return (
-        <div className="grid grid-cols-5 gap-4 mb-8 bg-white p-4 rounded-xl">
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 mb-8 bg-white p-4 rounded-xl shadow-sm border border-slate-100">
 
             <StatsCard
                 icon={Home}

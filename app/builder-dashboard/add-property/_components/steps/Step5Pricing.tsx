@@ -3,7 +3,7 @@ import { RotateCcw, ChevronDown } from "lucide-react";
 import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
 
-export default function Step5Pricing({ formData, setFormData }: any) {
+export default function Step5Pricing({ formData, updateNestedField, errors = {} }: any) {
 
    const [tenure, setTenure] = useState(10);
    const [emiEnabled, setEmiEnabled] = useState(true);
@@ -12,14 +12,14 @@ export default function Step5Pricing({ formData, setFormData }: any) {
       <div className="space-y-6">
 
          {/* Price Information */}
-         <div className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
+         <div className="rounded-xl border border-slate-200 bg-white p-4 md:p-6 shadow-sm">
             <h2 className="text-lg font-bold text-slate-800 mb-4">
                Set Pricing Details
             </h2>
 
             <div className="border-t border-slate-100 pt-6">
 
-               <h3 className="text-sm font-semibold text-slate-700 mb-6">
+               <h3 className="text-sm font-semibold text-slate-700 mb-6 font-black uppercase tracking-widest">
                   Price Information
                </h3>
 
@@ -27,16 +27,19 @@ export default function Step5Pricing({ formData, setFormData }: any) {
 
                   {/* Starting Price */}
                   <div className="space-y-2">
-                     <Label>Starting Price *</Label>
+                     <Label className={errors.startingPrice ? "text-red-500 font-bold" : ""}>Starting Price *</Label>
                      <div className="relative">
                         <span className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400">
                            ₹
                         </span>
                         <Input
                            placeholder="50,00,000"
-                           className="pl-8 h-11 font-semibold"
+                           className={`pl-8 h-11 font-semibold ${errors.startingPrice ? "border-red-500 ring-1 ring-red-500" : ""}`}
+                           value={formData?.pricing?.startingPrice || ""}
+                           onChange={(e) => updateNestedField("pricing.startingPrice", Number(e.target.value))}
                         />
                      </div>
+                     {errors.startingPrice && <p className="text-[10px] font-black text-red-500 uppercase">{errors.startingPrice}</p>}
                   </div>
 
                   {/* Price per sqft */}
@@ -49,31 +52,39 @@ export default function Step5Pricing({ formData, setFormData }: any) {
                         <Input
                            placeholder="7,500"
                            className="pl-8 h-11 font-semibold"
+                           value={formData?.pricing?.pricePerSqft || ""}
+                           onChange={(e) => updateNestedField("pricing.pricePerSqft", Number(e.target.value))}
                         />
                      </div>
                   </div>
 
                   {/* Available Units */}
                   <div className="space-y-2">
-                     <Label>Available Units *</Label>
+                     <Label className={errors.availableUnits ? "text-red-500 font-bold" : ""}>Available Units *</Label>
                      <Input
                         placeholder="50"
-                        className="h-11 font-semibold"
+                        className={`h-11 font-semibold ${errors.availableUnits ? "border-red-500 ring-1 ring-red-500" : ""}`}
+                        value={formData?.pricing?.availableUnits || ""}
+                        onChange={(e) => updateNestedField("pricing.availableUnits", Number(e.target.value))}
                      />
+                     {errors.availableUnits && <p className="text-[10px] font-black text-red-500 uppercase">{errors.availableUnits}</p>}
                   </div>
 
                   {/* Booking Amount */}
                   <div className="space-y-2">
-                     <Label>Booking Amount *</Label>
+                     <Label className={errors.bookingAmount ? "text-red-500 font-bold" : ""}>Booking Amount *</Label>
                      <div className="relative">
                         <span className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400">
                            ₹
                         </span>
                         <Input
                            placeholder="1,00,000"
-                           className="pl-8 h-11 font-semibold"
+                           className={`pl-8 h-11 font-semibold ${errors.bookingAmount ? "border-red-500 ring-1 ring-red-500" : ""}`}
+                           value={formData?.pricing?.bookingAmount || ""}
+                           onChange={(e) => updateNestedField("pricing.bookingAmount", Number(e.target.value))}
                         />
                      </div>
+                     {errors.bookingAmount && <p className="text-[10px] font-black text-red-500 uppercase">{errors.bookingAmount}</p>}
                   </div>
 
                </div>
@@ -85,7 +96,7 @@ export default function Step5Pricing({ formData, setFormData }: any) {
          <div className="grid grid-cols-1 lg:grid-cols-2 gap-2">
 
             {/* LEFT COLUMN */}
-            <div className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
+            <div className="rounded-xl border border-slate-200 bg-white p-4 md:p-6 shadow-sm">
 
                <h3 className="text-sm font-semibold text-slate-700 mb-6">
                   Payment Plans
@@ -156,10 +167,10 @@ export default function Step5Pricing({ formData, setFormData }: any) {
 
 
             {/* RIGHT COLUMN */}
-            <div className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm flex flex-col gap-6">
+            <div className="rounded-xl border border-slate-200 bg-white p-4 md:p-6 shadow-sm flex flex-col gap-6">
 
                {/* EMI TOP ROW */}
-               <div className="grid grid-cols-3 text-center">
+               <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-0 text-center">
 
                   <div>
                      <p className="text-xs text-slate-400">Monthly EMI</p>
@@ -214,7 +225,7 @@ export default function Step5Pricing({ formData, setFormData }: any) {
 
 
                {/* EMI SUMMARY */}
-               <div className="border rounded-lg p-4 grid grid-cols-3 text-center">
+               <div className="border rounded-lg p-4 grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-0 text-center">
 
                   <div>
                      <p className="text-xs text-slate-400">Monthly EMI</p>

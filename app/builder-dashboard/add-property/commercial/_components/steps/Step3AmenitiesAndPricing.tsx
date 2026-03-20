@@ -4,27 +4,22 @@ import { Input } from "@/components/ui/input";
 import { Zap, Users, Wind, Car, Shield, Video, Flame, Wifi, Coffee, User, Wrench, Droplets, Trash2, Landmark, Utensils, BatteryCharging, Accessibility, DoorOpen, AlertTriangle, IndianRupee } from "lucide-react";
 export default function Step3AmenitiesAndPricing({
   formData,
-  setFormData,
+  updateNestedField,
+  errors = {}
 }: any) {
-  const updateField = (field: string, value: any) => {
-    setFormData((prev: any) => ({ ...prev, [field]: value }));
-  };
-
   const toggleAmenity = (amenity: string) => {
-    setFormData((prev: any) => {
-      const amenities = prev.amenities || [];
-      if (amenities.includes(amenity)) {
-        return {
-          ...prev,
-          amenities: amenities.filter((a: string) => a !== amenity),
-        };
-      }
-      return { ...prev, amenities: [...amenities, amenity] };
-    });
+    const amenities = formData?.commercial?.amenities || [];
+    let updated;
+    if (amenities.includes(amenity)) {
+      updated = amenities.filter((a: string) => a !== amenity);
+    } else {
+      updated = [...amenities, amenity];
+    }
+    updateNestedField("commercial.amenities", updated);
   };
 
   const hasAmenity = (amenity: string) => {
-    return (formData?.amenities || []).includes(amenity);
+    return (formData?.commercial?.amenities || []).includes(amenity);
   };
 
   const amenitiesList = [
@@ -54,13 +49,13 @@ export default function Step3AmenitiesAndPricing({
     { id: "Other", icon: Wrench },
   ];
 
-  const isForSale = formData?.forSaleRent === "For Sale";
+  const isForSale = formData?.commercial?.forSaleRent === "For Sale";
 
   // Calculate generic totals for display based on mode
-  const rent = parseFloat(formData?.monthlyRent || 0);
-  const maintenance = parseFloat(formData?.maintenance || 0);
-  const deposit = parseFloat(formData?.securityDeposit || 0);
-  const salePrice = parseFloat(formData?.totalPrice || 0);
+  const rent = parseFloat(formData?.pricing?.expectedRent || 0);
+  const maintenance = parseFloat(formData?.pricing?.maintenance || 0);
+  const deposit = parseFloat(formData?.pricing?.securityDeposit || 0);
+  const salePrice = parseFloat(formData?.pricing?.totalPrice || 0);
 
   const formattedTotalRent = (
     rent + (isNaN(maintenance) ? 0 : maintenance)
@@ -81,7 +76,7 @@ export default function Step3AmenitiesAndPricing({
           </p>
         </div>
 
-        <div className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
+        <div className="rounded-xl border border-slate-200 bg-white p-4 md:p-6 shadow-sm">
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4">
             {amenitiesList.map((amenity) => (
               <label
@@ -121,9 +116,9 @@ export default function Step3AmenitiesAndPricing({
                   type="text"
                   placeholder="e.g. Gym, Swimming Pool, etc."
                   className="h-10 border-slate-200 mt-2 font-sm md:text-md focus:border-blue-500"
-                  value={formData?.otherAmenities || ""}
+                  value={formData?.commercial?.amenitiesDescription || ""}
                   onChange={(e) =>
-                    updateField("otherAmenities", e.target.value)
+                    updateNestedField("commercial.amenitiesDescription", e.target.value)
                   }
                 />
               </div>
@@ -148,8 +143,8 @@ export default function Step3AmenitiesAndPricing({
           {["For Sale", "For Rent"].map((mode) => (
             <button
               key={mode}
-              onClick={() => updateField("forSaleRent", mode)}
-              className={`flex-1 py-2 text-sm font-bold rounded-md transition-all ${formData?.forSaleRent === mode
+              onClick={() => updateNestedField("commercial.forSaleRent", mode)}
+              className={`flex-1 py-2 text-sm font-bold rounded-md transition-all ${formData?.commercial?.forSaleRent === mode
                 ? "bg-blue-600 text-white shadow-sm"
                 : "text-slate-500 hover:text-slate-700 hover:bg-slate-200/50"
                 }`}
@@ -159,16 +154,16 @@ export default function Step3AmenitiesAndPricing({
           ))}
         </div>
 
-        <div className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
-          <div className="grid gap-6 md:grid-cols-3">
+        <div className="rounded-xl border border-slate-200 bg-white p-4 md:p-6 shadow-sm">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {isForSale ? (
               <>
                 <div className="space-y-2">
                   <Label
                     htmlFor="totalPrice"
-                    className="text-sm font-semibold text-slate-700"
+                    className={`text-sm font-semibold ${errors.totalPrice ? "text-red-500" : "text-slate-700"}`}
                   >
-                    Total Expected Price (₹)
+                    Total Expected Price (₹) *
                   </Label>
                   <div className="relative">
                     <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
@@ -178,13 +173,14 @@ export default function Step3AmenitiesAndPricing({
                       id="totalPrice"
                       type="number"
                       placeholder="e.g. 5000000"
-                      className="h-12 pl-8 border-slate-200 font-medium md:text-lg focus:border-blue-500"
-                      value={formData?.totalPrice || ""}
+                      className={`h-12 pl-8 font-medium md:text-lg focus:border-blue-500 ${errors.totalPrice ? "border-red-500 ring-1 ring-red-500" : "border-slate-200"}`}
+                      value={formData?.pricing?.totalPrice || ""}
                       onChange={(e) =>
-                        updateField("totalPrice", e.target.value)
+                        updateNestedField("pricing.totalPrice", e.target.value)
                       }
                     />
                   </div>
+                  {errors.totalPrice && <p className="text-[10px] font-black text-red-500 uppercase">{errors.totalPrice}</p>}
                 </div>
                 <div className="space-y-2">
                   <Label
@@ -202,9 +198,9 @@ export default function Step3AmenitiesAndPricing({
                       type="number"
                       placeholder="Per month"
                       className="h-12 pl-8 border-slate-200 focus:border-blue-500"
-                      value={formData?.maintenance || ""}
+                      value={formData?.pricing?.maintenance || ""}
                       onChange={(e) =>
-                        updateField("maintenance", e.target.value)
+                        updateNestedField("pricing.maintenance", e.target.value)
                       }
                     />
                   </div>
@@ -217,7 +213,7 @@ export default function Step3AmenitiesAndPricing({
                   </div>
                   <div className="flex items-baseline gap-1">
                     <span className="text-2xl font-black text-blue-900">
-                      ₹ {formData?.totalPrice ? formattedTotalPrice : "0"}
+                      ₹ {formData?.pricing?.totalPrice ? formattedTotalPrice : "0"}
                     </span>
                   </div>
                 </div>
@@ -227,9 +223,9 @@ export default function Step3AmenitiesAndPricing({
                 <div className="space-y-2">
                   <Label
                     htmlFor="monthlyRent"
-                    className="text-sm font-semibold text-slate-700"
+                    className={`text-sm font-semibold ${errors.expectedRent ? "text-red-500" : "text-slate-700"}`}
                   >
-                    Monthly Rent (₹)
+                    Monthly Rent (₹) *
                   </Label>
                   <div className="relative">
                     <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
@@ -239,13 +235,14 @@ export default function Step3AmenitiesAndPricing({
                       id="monthlyRent"
                       type="number"
                       placeholder="e.g. 80000"
-                      className="h-12 pl-8 border-slate-200 font-medium md:text-lg focus:border-blue-500"
-                      value={formData?.monthlyRent || ""}
+                      className={`h-12 pl-8 font-medium md:text-lg focus:border-blue-500 ${errors.expectedRent ? "border-red-500 ring-1 ring-red-500" : "border-slate-200"}`}
+                      value={formData?.pricing?.expectedRent || ""}
                       onChange={(e) =>
-                        updateField("monthlyRent", e.target.value)
+                        updateNestedField("pricing.expectedRent", e.target.value)
                       }
                     />
                   </div>
+                  {errors.expectedRent && <p className="text-[10px] font-black text-red-500 uppercase">{errors.expectedRent}</p>}
                 </div>
 
                 <div className="space-y-2">
@@ -264,9 +261,9 @@ export default function Step3AmenitiesAndPricing({
                       type="number"
                       placeholder="e.g. 240000"
                       className="h-12 pl-8 border-slate-200 focus:border-blue-500"
-                      value={formData?.securityDeposit || ""}
+                      value={formData?.pricing?.securityDeposit || ""}
                       onChange={(e) =>
-                        updateField("securityDeposit", e.target.value)
+                        updateNestedField("pricing.securityDeposit", e.target.value)
                       }
                     />
                   </div>
@@ -288,9 +285,9 @@ export default function Step3AmenitiesAndPricing({
                       type="number"
                       placeholder="Amount"
                       className="h-12 pl-8 border-slate-200 focus:border-blue-500"
-                      value={formData?.maintenance || ""}
+                      value={formData?.pricing?.maintenance || ""}
                       onChange={(e) =>
-                        updateField("maintenance", e.target.value)
+                        updateNestedField("pricing.maintenance", e.target.value)
                       }
                     />
                   </div>
@@ -303,7 +300,7 @@ export default function Step3AmenitiesAndPricing({
                   </div>
                   <div className="flex items-baseline gap-1">
                     <span className="text-2xl font-black text-emerald-900">
-                      ₹ {formData?.monthlyRent ? formattedTotalRent : "0"}
+                      ₹ {formData?.pricing?.expectedRent ? formattedTotalRent : "0"}
                     </span>
                   </div>
                 </div>

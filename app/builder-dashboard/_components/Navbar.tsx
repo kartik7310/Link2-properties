@@ -1,28 +1,36 @@
 "use client";
 
 import Image from "next/image";
-import { Bell, Clock } from "lucide-react";
+import { Bell, Clock, Menu } from "lucide-react";
 import Link from "next/link";
 
-export default function Navbar() {
+export default function Navbar({ onMenuClick }: { onMenuClick?: () => void }) {
     return (
-        <nav className="w-full h-16 bg-white border-b flex items-center justify-between px-6">
+        <nav className="w-full h-16 bg-white border-b flex items-center justify-between px-4 md:px-6">
 
             {/* LEFT SECTION */}
-            <div className="flex items-center gap-3">
-                <div className="w-9 h-9 bg-cyan-400 rounded-lg flex items-center justify-center">
-                    <div className="w-3 h-3 bg-white rounded-full"></div>
+            <div className="flex items-center gap-2 md:gap-3">
+                <button 
+                  onClick={onMenuClick}
+                  className="p-2 hover:bg-gray-100 rounded-lg lg:hidden"
+                >
+                  <Menu size={20} className="text-gray-600" />
+                </button>
+
+                <div className="w-8 h-8 md:w-9 md:h-9 bg-cyan-400 rounded-lg flex items-center justify-center shrink-0">
+                    <div className="w-2.5 h-2.5 md:w-3 md:h-3 bg-white rounded-full"></div>
                 </div>
 
                 <Link href="/home">
-                    <span className="text-xl font-semibold text-gray-800">
+                    <span className="text-lg md:text-xl font-semibold text-gray-800 whitespace-nowrap">
                         Link<span className="text-blue-500">2</span>Builder
-                    </span></Link>
+                    </span>
+                </Link>
             </div>
 
 
             {/* SEARCH BAR */}
-            <div className="flex-1 max-w-2xl mx-8">
+            <div className="hidden md:flex flex-1 max-w-2xl mx-4 lg:mx-8">
                 <input
                     type="text"
                     placeholder="Search projects..."

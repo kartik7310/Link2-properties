@@ -17,7 +17,7 @@ export default function RecentProjects() {
             </div>
 
             {/* Cards */}
-            <div className="grid grid-cols-3 gap-2">
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
                 {recentProjects.map((project) => (
                     <ProjectCard key={project.id} project={project} />
                 ))}

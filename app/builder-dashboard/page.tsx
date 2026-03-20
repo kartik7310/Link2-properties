@@ -22,7 +22,7 @@ const page = () => {
             {/* Projects Analytics Section */}
             <ProjectsAnalyticsSection />
             {/* Leads and Meetings Section */}
-            <div className="grid grid-cols-[2fr_1fr] gap-6 mt-6">
+            <div className="grid grid-cols-1 lg:grid-cols-[2fr_1fr] gap-6 mt-6">
 
                 <NewLeads />
 

@@ -10,23 +10,17 @@ import {
   Users,
 } from "lucide-react";
 
-export default function Step3PropertyDetails({ formData, setFormData }: any) {
-  const updateField = (field: string, value: any) => {
-    setFormData((prev: any) => ({ ...prev, [field]: value }));
-  };
-
+export default function Step3PropertyDetails({ formData, updateNestedField, errors = {} }: any) {
   const updateConfig = (field: string, action: "add" | "sub") => {
-    setFormData((prev: any) => {
-      const current = prev[field] || 0;
-      const next = action === "add" ? current + 1 : Math.max(0, current - 1);
-      return { ...prev, [field]: next };
-    });
+    const current = formData?.commercial?.configuration?.[field] || 0;
+    const next = action === "add" ? current + 1 : Math.max(0, current - 1);
+    updateNestedField(`commercial.configuration.${field}`, next);
   };
 
   return (
     <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
       {/* Office Details */}
-      <div className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm md:col-span-2 space-y-6">
+      <div className="rounded-xl border border-slate-200 bg-white p-4 md:p-6 shadow-sm md:col-span-2 space-y-6">
         <div className="flex items-center gap-3 border-b pb-4">
           <Building className="text-blue-500 w-6 h-6" />
           <h2 className="text-xl font-bold text-slate-800">Office Details</h2>
@@ -34,10 +28,10 @@ export default function Step3PropertyDetails({ formData, setFormData }: any) {
 
         {/* Office Type */}
         <div className="space-y-3">
-          <Label className="text-sm font-semibold text-slate-700">
+          <Label className={`text-sm font-semibold ${errors.officeType ? "text-red-500" : "text-slate-700"}`}>
             Office Type <span className="text-red-500">*</span>
           </Label>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
             {[
               { id: "Bare Shell", icon: LayoutGrid },
               { id: "Warm Shell", icon: Layout },
@@ -47,16 +41,16 @@ export default function Step3PropertyDetails({ formData, setFormData }: any) {
               <label
                 key={type.id}
                 className={`flex flex-col cursor-pointer items-center justify-center gap-2 rounded-xl border p-4 text-sm font-medium transition-all ${
-                  formData?.officeType === type.id
-                    ? "border-blue-500 bg-blue-50 text-blue-700 shadow-sm relative"
-                    : "border-slate-200 bg-white text-slate-600 hover:border-slate-300 hover:bg-slate-50"
+                  formData?.commercial?.officeType === type.id
+                    ? "border-blue-500 bg-blue-50 text-blue-700 shadow-sm relative font-bold"
+                    : errors.officeType ? "border-red-200 bg-red-50/30 text-slate-600" : "border-slate-200 bg-white text-slate-600 hover:border-slate-300 hover:bg-slate-50"
                 }`}
               >
                 <type.icon
-                  className={`w-8 h-8 ${formData?.officeType === type.id ? "text-blue-500" : "text-slate-400"}`}
+                  className={`w-8 h-8 ${formData?.commercial?.officeType === type.id ? "text-blue-500" : "text-slate-400"}`}
                 />
                 <span className="text-center text-xs mt-1">{type.id}</span>
-                {formData?.officeType === type.id && (
+                {formData?.commercial?.officeType === type.id && (
                   <div className="absolute -top-2 -right-2 bg-blue-500 text-white rounded-full p-0.5">
                     <svg
                       width="12"
@@ -80,36 +74,37 @@ export default function Step3PropertyDetails({ formData, setFormData }: any) {
                   name="officeType"
                   value={type.id}
                   className="hidden"
-                  checked={formData?.officeType === type.id}
-                  onChange={() => updateField("officeType", type.id)}
+                  checked={formData?.commercial?.officeType === type.id}
+                  onChange={() => updateNestedField("commercial.officeType", type.id)}
                 />
               </label>
             ))}
           </div>
         </div>
 
-        <div className="grid grid-cols-2 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           {/* Carpet Area */}
           <div className="space-y-2">
             <Label
               htmlFor="carpetArea"
-              className="text-sm font-semibold text-slate-700"
+              className={`text-sm font-semibold ${errors.carpetArea ? "text-red-500" : "text-slate-700"}`}
             >
-              Carpet Area <span className="text-slate-400">(sq ft)</span>
+              Carpet Area <span className="text-slate-400">(sq ft)</span> *
             </Label>
             <div className="flex bg-white border border-slate-200 rounded-md overflow-hidden focus-within:ring-2 focus-within:ring-blue-600">
               <Input
                 id="carpetArea"
                 placeholder=""
-                className="h-11 border-none rounded-none focus-visible:ring-0 flex-1"
-                value={formData?.carpetArea || ""}
-                onChange={(e) => updateField("carpetArea", e.target.value)}
+                className={`h-11 border-none rounded-none focus-visible:ring-0 flex-1 ${errors.carpetArea ? "bg-red-50/30" : ""}`}
+                value={formData?.commercial?.carpetArea || ""}
+                onChange={(e) => updateNestedField("commercial.carpetArea", e.target.value)}
               />
               <select className="bg-slate-50 border-l border-slate-200 px-3 text-sm text-slate-600 outline-none">
                 <option>sq ft</option>
                 <option>sq m</option>
               </select>
             </div>
+            {errors.carpetArea && <p className="text-[10px] font-black text-red-500 uppercase">{errors.carpetArea}</p>}
           </div>
 
           {/* Built-up Area */}
@@ -125,8 +120,8 @@ export default function Step3PropertyDetails({ formData, setFormData }: any) {
                 id="builtupArea"
                 placeholder=""
                 className="h-11 border-none rounded-none focus-visible:ring-0 flex-1"
-                value={formData?.builtupArea || ""}
-                onChange={(e) => updateField("builtupArea", e.target.value)}
+                value={formData?.commercial?.builtUpArea || ""}
+                onChange={(e) => updateNestedField("commercial.builtUpArea", e.target.value)}
               />
               <select className="bg-slate-50 border-l border-slate-200 px-3 text-sm text-slate-600 outline-none">
                 <option>sq ft</option>
@@ -136,23 +131,23 @@ export default function Step3PropertyDetails({ formData, setFormData }: any) {
           </div>
         </div>
 
-        <div className="grid grid-cols-3 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
           {/* Floor Number */}
           <div className="space-y-2">
             <Label
               htmlFor="floorNumber"
-              className="text-sm font-semibold text-slate-700"
+              className={`text-sm font-semibold ${errors.floorNumber ? "text-red-500" : "text-slate-700"}`}
             >
-              Floor Number
+              Floor Number *
             </Label>
             <select
               id="floorNumber"
-              className="flex h-11 w-full rounded-md border border-slate-200 bg-transparent px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-blue-600"
-              value={formData?.floorNumber || ""}
-              onChange={(e) => updateField("floorNumber", e.target.value)}
+              className={`flex h-11 w-full rounded-md border bg-transparent px-3 py-2 text-sm outline-none focus:ring-2 ${errors.floorNumber ? "border-red-500 focus:ring-red-600" : "border-slate-200 focus:ring-blue-600"}`}
+              value={formData?.commercial?.floorNumber || ""}
+              onChange={(e) => updateNestedField("commercial.floorNumber", e.target.value)}
             >
               <option value="" disabled></option>
-              <option value="ground">Ground</option>
+              <option value="0">Ground</option>
               {Array.from({ length: 20 }, (_, i) => (
                 <option key={i + 1} value={i + 1}>
                   {i + 1}
@@ -172,8 +167,8 @@ export default function Step3PropertyDetails({ formData, setFormData }: any) {
             <select
               id="totalFloors"
               className="flex h-11 w-full rounded-md border border-slate-200 bg-transparent px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-blue-600"
-              value={formData?.totalFloors || ""}
-              onChange={(e) => updateField("totalFloors", e.target.value)}
+              value={formData?.commercial?.totalFloors || ""}
+              onChange={(e) => updateNestedField("commercial.totalFloors", e.target.value)}
             >
               <option value="" disabled></option>
               {Array.from({ length: 50 }, (_, i) => (
@@ -195,8 +190,8 @@ export default function Step3PropertyDetails({ formData, setFormData }: any) {
             <select
               id="propertyAge"
               className="flex h-11 w-full rounded-md border border-slate-200 bg-transparent px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-blue-600"
-              value={formData?.propertyAge || "Total"}
-              onChange={(e) => updateField("propertyAge", e.target.value)}
+              value={formData?.commercial?.propertyAge || "Total"}
+              onChange={(e) => updateNestedField("commercial.propertyAge", e.target.value)}
             >
               <option value="Total">Total</option>
               <option value="0-1">0-1 Years</option>
@@ -211,7 +206,7 @@ export default function Step3PropertyDetails({ formData, setFormData }: any) {
       {/* Right Column: Configuration & Facing */}
       <div className="space-y-6">
         {/* Office Configuration */}
-        <div className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm space-y-6">
+        <div className="rounded-xl border border-slate-200 bg-white p-4 md:p-6 shadow-sm space-y-6">
           <div className="flex items-center gap-3 border-b pb-4">
             <Users className="text-emerald-500 w-6 h-6" />
             <h2 className="text-xl font-bold text-slate-800">
@@ -224,7 +219,7 @@ export default function Step3PropertyDetails({ formData, setFormData }: any) {
               { id: "cabins", label: "Cabins", icon: "🏢" },
               { id: "workstations", label: "Workstations", icon: "💻" },
               { id: "meetingRooms", label: "Meeting Rooms", icon: "👥" },
-              { id: "conferenceRoom", label: "Conference Room", icon: "🎙️" },
+              { id: "conferenceRooms", label: "Conference Room", icon: "🎙️" },
               { id: "receptionArea", label: "Reception Area", icon: "🛋️" },
             ].map((item) => (
               <div key={item.id} className="flex items-center justify-between">
@@ -241,7 +236,7 @@ export default function Step3PropertyDetails({ formData, setFormData }: any) {
                   <div className="flex items-center gap-1 w-10 justify-center">
                     <span className="text-sm opacity-60">{item.icon}</span>
                     <span className="text-sm font-bold w-4 text-center">
-                      {formData[item.id] || 0}
+                      {formData?.commercial?.configuration?.[item.id] || 0}
                     </span>
                   </div>
                   <button
@@ -257,7 +252,7 @@ export default function Step3PropertyDetails({ formData, setFormData }: any) {
         </div>
 
         {/* Facing */}
-        <div className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm space-y-4">
+        <div className="rounded-xl border border-slate-200 bg-white p-4 md:p-6 shadow-sm space-y-4">
           <div className="flex items-center gap-3 border-b pb-4">
             <div className="text-blue-500 font-bold border-2 border-blue-500 rounded-full w-6 h-6 flex flex-col items-center justify-center text-[10px] leading-none pb-0.5">
               N
@@ -277,9 +272,9 @@ export default function Step3PropertyDetails({ formData, setFormData }: any) {
             ].map((dir) => (
               <button
                 key={dir}
-                onClick={() => updateField("facing", dir)}
+                onClick={() => updateNestedField("commercial.facing", dir)}
                 className={`px-4 py-2 rounded-full text-xs font-medium border transition-colors ${
-                  formData?.facing === dir
+                  formData?.commercial?.facing === dir
                     ? "bg-blue-600 text-white border-blue-600"
                     : "bg-white text-slate-600 border-slate-200 hover:bg-slate-50"
                 }`}

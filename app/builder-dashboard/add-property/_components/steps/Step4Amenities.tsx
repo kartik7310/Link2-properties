@@ -1,7 +1,8 @@
-import { useState } from "react";
-import { UploadCloud, Plus, Search, CheckCircle2 } from "lucide-react";
+import { useState, useRef } from "react";
+import { UploadCloud, Plus, Search, CheckCircle2, Loader2, X } from "lucide-react";
 import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
+import { toast } from "sonner";
 
 const allAmenities = [
   "Green Space", "Gym", "Swimming Pool", "Kids Play Area", "Lift", "Club House",
@@ -9,41 +10,108 @@ const allAmenities = [
   "Community Hall", "24 Hrs Backup Electricity", "Senior Citizen Area", "Car Wash Area"
 ];
 
-export default function Step4Amenities({ formData, setFormData }: any) {
-  const [selectedAmenities, setSelectedAmenities] = useState<string[]>(formData?.amenities || ["Gym", "Swimming Pool", "Kids Play Area", "Club House", "Security Guard", "Parking Lot"]);
+export default function Step4Amenities({ formData, updateNestedField }: any) {
+  const selectedAmenities = formData?.residential?.amenities || [];
+  const amenityImages = formData?.residential?.amenityImages || [];
+  const [isUploading, setIsUploading] = useState(false);
+  const fileInputRef = useRef<HTMLInputElement>(null);
 
   const toggleAmenity = (amenity: string) => {
     const updated = selectedAmenities.includes(amenity)
-      ? selectedAmenities.filter(a => a !== amenity)
+      ? selectedAmenities.filter((a: any) => a !== amenity)
       : [...selectedAmenities, amenity];
-    setSelectedAmenities(updated);
-    setFormData((prev: any) => ({ ...prev, amenities: updated }));
+    updateNestedField("residential.amenities", updated);
+  };
+
+  const handleFileUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const files = e.target.files;
+    if (!files || files.length === 0) return;
+
+    setIsUploading(true);
+    const uploadToast = toast.loading("Uploading amenity images...");
+
+    try {
+      const uploadFormData = new FormData();
+      Array.from(files).forEach((file) => {
+        uploadFormData.append("files", file);
+      });
+
+      const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000/api/v1"}/properties/upload`, {
+        method: "POST",
+        body: uploadFormData,
+        credentials: "include",
+      });
+
+      if (!response.ok) throw new Error("Upload failed");
+
+      const data = await response.json();
+      const newUrls = data.files.map((f: any) => f.url);
+      
+      updateNestedField("residential.amenityImages", [...amenityImages, ...newUrls]);
+      toast.success("Amenity images uploaded successfully", { id: uploadToast });
+    } catch (error) {
+      console.error("Upload error:", error);
+      toast.error("Failed to upload amenity images", { id: uploadToast });
+    } finally {
+      setIsUploading(false);
+      if (fileInputRef.current) fileInputRef.current.value = "";
+    }
+  };
+
+  const removeImage = (url: string) => {
+    updateNestedField("residential.amenityImages", amenityImages.filter((img: string) => img !== url));
   };
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-4 md:space-y-6">
       {/* Upload Amenity Images */}
-      <div className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
+      <div className="rounded-xl border border-slate-200 bg-white p-4 md:p-6 shadow-sm">
         <h2 className="text-lg font-bold text-slate-800 mb-6">Upload Amenity Images</h2>
 
         <div className="flex flex-wrap gap-4 items-center">
-          <div className="flex-1 min-w-[300px] flex flex-col items-center justify-center border-2 border-dashed border-blue-200 bg-blue-50/30 rounded-2xl p-6 hover:bg-blue-50/50 transition-colors cursor-pointer group">
-            <UploadCloud className="h-7 w-7 text-blue-600 mb-2 group-hover:scale-110 transition-transform" />
-            <p className="text-sm font-bold text-blue-700">Drag & Drop Amenity Images</p>
+          <input 
+            type="file" 
+            ref={fileInputRef} 
+            onChange={handleFileUpload} 
+            multiple 
+            accept="image/*" 
+            className="hidden" 
+          />
+          <div 
+            onClick={() => fileInputRef.current?.click()}
+            className="flex-1 min-w-full sm:min-w-[300px] flex flex-col items-center justify-center border-2 border-dashed border-blue-200 bg-blue-50/30 rounded-2xl p-6 hover:bg-blue-50/50 transition-colors cursor-pointer group"
+          >
+            {isUploading ? (
+              <Loader2 className="h-7 w-7 text-blue-600 animate-spin mb-2" />
+            ) : (
+              <UploadCloud className="h-7 w-7 text-blue-600 mb-2 group-hover:scale-110 transition-transform" />
+            )}
+            <p className="text-sm font-bold text-blue-700">
+              {isUploading ? "Uploading..." : "Drag & Drop Amenity Images"}
+            </p>
             <p className="text-[11px] text-blue-500">or Browse Files</p>
           </div>
 
-          <div className="flex gap-3 overflow-x-auto pb-2">
-            {[1, 2, 3, 4].map((i) => (
-              <div key={i} className="h-20 w-32 relative rounded-xl overflow-hidden border border-slate-100 bg-slate-50 flex-shrink-0">
+          <div className="flex gap-3 overflow-x-auto pb-2 flex-1">
+            {amenityImages.map((url: string, index: number) => (
+              <div key={index} className="h-20 w-32 relative rounded-xl overflow-hidden border border-slate-100 bg-slate-50 flex-shrink-0 group/img">
                 <img
-                  src={`https://images.unsplash.com/photo-1576013551627-0cc20b96c2a7?auto=format&fit=crop&q=80&w=150&h=100&sig=${i}`}
+                  src={url}
                   alt="Amenity"
                   className="w-full h-full object-cover"
                 />
+                <button 
+                  onClick={() => removeImage(url)}
+                  className="absolute top-1 right-1 h-5 w-5 bg-red-500 text-white rounded-full flex items-center justify-center scale-0 group-hover/img:scale-100 transition-transform"
+                >
+                  <X className="h-3 w-3" />
+                </button>
               </div>
             ))}
-            <button className="h-20 w-32 flex flex-col items-center justify-center rounded-xl border border-dashed border-slate-200 bg-slate-50 text-blue-600 font-bold text-xs hover:bg-slate-100 flex-shrink-0">
+            <button 
+              onClick={() => fileInputRef.current?.click()}
+              className="h-20 w-32 flex flex-col items-center justify-center rounded-xl border border-dashed border-slate-200 bg-slate-50 text-blue-600 font-bold text-xs hover:bg-slate-100 flex-shrink-0"
+            >
               <Plus className="h-4 w-4 mb-1" />
               Add More
             </button>
@@ -54,7 +122,7 @@ export default function Step4Amenities({ formData, setFormData }: any) {
       {/* Amenities Selection & Summary Area */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
         {/* Selection Area */}
-        <div className="lg:col-span-2 rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
+        <div className="lg:col-span-2 rounded-xl border border-slate-200 bg-white p-4 md:p-6 shadow-sm">
           <div className="flex items-center justify-between mb-6">
             <h2 className="text-lg font-bold text-slate-800">Amenities Provided *</h2>
             <button className="text-[11px] font-bold text-blue-600 flex items-center gap-1 hover:underline">
@@ -95,18 +163,20 @@ export default function Step4Amenities({ formData, setFormData }: any) {
               rows={2}
               placeholder="Description of Amenities..."
               className="w-full rounded-xl border border-slate-100 bg-slate-50/50 p-2 text-sm focus:bg-white focus:outline-none focus:ring-1 focus:ring-blue-500 transition-all"
+              value={formData?.residential?.amenitiesDescription || ""}
+              onChange={(e) => updateNestedField("residential.amenitiesDescription", e.target.value)}
             />
           </div>
         </div>
 
         {/* Summary Area */}
-        <div className="rounded-xl border border-slate-100 bg-slate-50/30 p-6">
+        <div className="rounded-xl border border-slate-100 bg-slate-50/30 p-4 md:p-6">
           <h3 className="text-sm font-bold text-slate-800 mb-6 flex items-center gap-2">
             Amenities Provided
           </h3>
 
           <div className="space-y-3">
-            {selectedAmenities.map((amenity) => (
+            {selectedAmenities.map((amenity: any) => (
               <div key={amenity} className="flex items-center justify-between animate-in fade-in slide-in-from-left-2">
                 <div className="flex items-center gap-3">
                   <div className="h-5 w-5 rounded bg-blue-100 flex items-center justify-center">
