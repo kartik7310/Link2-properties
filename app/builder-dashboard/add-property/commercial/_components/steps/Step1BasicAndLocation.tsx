@@ -2,8 +2,17 @@
 
 import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
-import { Building2, Home, Landmark, Castle, MapPin } from "lucide-react";
-import LocationMap from "../Map";
+import { Building2, Home, Landmark, Castle, MapPin, Loader2 } from "lucide-react";
+import dynamic from "next/dynamic";
+
+const LocationMap = dynamic(() => import("../Map"), { 
+  ssr: false,
+  loading: () => (
+    <div className="h-full w-full bg-slate-100 flex items-center justify-center">
+      <Loader2 className="h-6 w-6 animate-spin text-slate-400" />
+    </div>
+  )
+});
 
 export default function Step1BasicAndLocation({ formData, updateNestedField, errors = {} }: any) {
 
