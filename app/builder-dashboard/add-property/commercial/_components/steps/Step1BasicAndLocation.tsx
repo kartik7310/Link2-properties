@@ -1,0 +1,206 @@
+"use client";
+
+import { Label } from "@/components/ui/label";
+import { Input } from "@/components/ui/input";
+import { Building2, Home, Landmark, Castle, MapPin } from "lucide-react";
+import LocationMap from "../Map";
+
+export default function Step1BasicAndLocation({ formData, updateNestedField, errors = {} }: any) {
+
+  const categories = [
+    { id: "Office Space", icon: Building2 },
+    { id: "Co-working Office", icon: Home },
+    { id: "IT Office", icon: Landmark },
+    { id: "Commercial Office Floor", icon: Castle },
+  ];
+
+  return (
+    <div className="space-y-10">
+
+      {/* ================= BASIC INFORMATION ================= */}
+
+      <div>
+        <div className="border-b pb-4 mb-6">
+          <h2 className="text-xl font-bold text-slate-800">Basic Information</h2>
+          <p className="text-sm text-slate-500">
+            Enter the primary details of your property
+          </p>
+        </div>
+
+        <div className="grid gap-6 md:grid-cols-2">
+
+          {/* Property Type */}
+
+          <div className={`rounded-xl border bg-white p-4 md:p-6 shadow-sm ${errors.propertyPurpose ? "border-red-500 ring-1 ring-red-500" : "border-slate-200"}`}>
+            <h3 className={`font-semibold mb-4 text-sm md:text-base ${errors.propertyPurpose ? "text-red-600" : "text-slate-800"}`}>Property Purpose</h3>
+
+            <div className="flex flex-col sm:flex-row gap-3">
+              {["Sell Property", "Rent / Lease"].map((type) => (
+                <button
+                  key={type}
+                  onClick={() => updateNestedField("commercial.propertyPurpose", type)}
+                  className={`flex-1 rounded-lg border py-3 text-sm font-medium transition
+                  ${formData?.commercial?.propertyPurpose === type
+                      ? "border-blue-500 bg-blue-50 text-blue-700 font-bold"
+                      : "border-slate-200 hover:bg-slate-50"
+                    }`}
+                >
+                  {type}
+                </button>
+              ))}
+            </div>
+            {errors.propertyPurpose && <p className="mt-2 text-[10px] font-black text-red-500 uppercase">{errors.propertyPurpose}</p>}
+          </div>
+
+          {/* I Am */}
+
+          <div className={`rounded-xl border bg-white p-4 md:p-6 shadow-sm ${errors.userType ? "border-red-500 ring-1 ring-red-500" : "border-slate-200"}`}>
+            <h3 className={`font-semibold mb-4 text-sm md:text-base ${errors.userType ? "text-red-600" : "text-slate-800"}`}>I Am</h3>
+
+            <div className="flex flex-col sm:flex-row gap-3">
+              {["Owner", "Broker", "Builder"].map((role) => (
+                <button
+                  key={role}
+                  onClick={() => updateNestedField("commercial.userType", role)}
+                  className={`flex-1 rounded-lg border py-3 text-sm font-medium transition
+                  ${formData?.commercial?.userType === role
+                      ? "border-emerald-500 bg-emerald-50 text-emerald-700 font-bold"
+                      : "border-slate-200 hover:bg-slate-50"
+                    }`}
+                >
+                  {role}
+                </button>
+              ))}
+            </div>
+            {errors.userType && <p className="mt-2 text-[10px] font-black text-red-500 uppercase">{errors.userType}</p>}
+          </div>
+
+          {/* Property Category */}
+
+          <div className={`md:col-span-2 rounded-xl border bg-white p-4 md:p-6 shadow-sm ${errors.propertyCategory ? "border-red-500 ring-1 ring-red-500" : "border-slate-200"}`}>
+            <h3 className={`font-semibold mb-4 text-sm md:text-base ${errors.propertyCategory ? "text-red-600" : "text-slate-800"}`}>
+              Property Category
+            </h3>
+
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+              {categories.map((cat) => {
+                const Icon = cat.icon;
+
+                return (
+                  <button
+                    key={cat.id}
+                    onClick={() => updateNestedField("commercial.propertyCategory", cat.id)}
+                    className={`flex flex-col items-center justify-center gap-2 rounded-lg border p-4 text-sm font-medium transition
+                    ${formData?.commercial?.propertyCategory === cat.id
+                        ? "border-blue-500 bg-blue-50 text-blue-700 shadow-sm font-bold scale-105"
+                        : "border-slate-200 hover:bg-slate-50"
+                      }`}
+                  >
+                    <Icon className="w-6 h-6" />
+                    {cat.id}
+                  </button>
+                );
+              })}
+            </div>
+            {errors.propertyCategory && <p className="mt-2 text-[10px] font-black text-red-500 uppercase">{errors.propertyCategory}</p>}
+          </div>
+
+        </div>
+      </div>
+
+      {/* ================= LOCATION ================= */}
+
+      <div className="rounded-xl border border-slate-200 bg-white p-4 md:p-6 shadow-sm">
+
+        <div className="grid lg:grid-cols-3 gap-6">
+
+          {/* FORM FIELDS */}
+
+          <div className="lg:col-span-2 grid md:grid-cols-2 gap-6">
+
+            <div className="space-y-2">
+              <Label className={errors.city ? "text-red-500 font-bold" : ""}>City *</Label>
+              <select
+                className={`h-11 w-full rounded-md border px-3 text-sm focus:ring-2 ${errors.city ? "border-red-500 focus:ring-red-600" : "border-slate-200 focus:ring-blue-600"}`}
+                value={formData?.location?.city || ""}
+                onChange={(e) => updateNestedField("location.city", e.target.value)}
+              >
+                <option value="">Select City</option>
+                <option value="delhi">Delhi / NCR</option>
+                <option value="mumbai">Mumbai</option>
+                <option value="bangalore">Bangalore</option>
+                <option value="hyderabad">Hyderabad</option>
+              </select>
+              {errors.city && <p className="text-[10px] font-black text-red-500 uppercase">{errors.city}</p>}
+            </div>
+
+            <div className="space-y-2">
+              <Label className={errors.locality ? "text-red-500 font-bold" : ""}>Locality *</Label>
+              <select
+                className={`h-11 w-full rounded-md border px-3 text-sm focus:ring-2 ${errors.locality ? "border-red-500 focus:ring-red-600" : "border-slate-200 focus:ring-blue-600"}`}
+                value={formData?.location?.locality || ""}
+                onChange={(e) => updateNestedField("location.locality", e.target.value)}
+              >
+                <option value="">Select Locality</option>
+                <option value="connaught-place">Connaught Place</option>
+                <option value="bandra">Bandra</option>
+                <option value="koramangala">Koramangala</option>
+              </select>
+              {errors.locality && <p className="text-[10px] font-black text-red-500 uppercase">{errors.locality}</p>}
+            </div>
+
+            <div className="space-y-2">
+              <Label className={errors.projectName ? "text-red-500 font-bold" : ""}>Building / Tower Name *</Label>
+              <Input
+                className={errors.projectName ? "border-red-500" : ""}
+                value={formData?.location?.projectName || ""}
+                onChange={(e) => updateNestedField("location.projectName", e.target.value)}
+              />
+              {errors.projectName && <p className="text-[10px] font-black text-red-500 uppercase">{errors.projectName}</p>}
+            </div>
+
+            <div className="space-y-2">
+              <Label className={errors.address ? "text-red-500 font-bold" : ""}>Address *</Label>
+              <Input
+                className={errors.address ? "border-red-500" : ""}
+                value={formData?.location?.address || ""}
+                onChange={(e) => updateNestedField("location.address", e.target.value)}
+              />
+              {errors.address && <p className="text-[10px] font-black text-red-500 uppercase">{errors.address}</p>}
+            </div>
+
+            <div className="space-y-2">
+              <Label>Landmark</Label>
+              <Input
+                value={formData?.location?.landmark || ""}
+                onChange={(e) => updateNestedField("location.landmark", e.target.value)}
+              />
+            </div>
+
+            <div className="space-y-2">
+              <Label className={errors.pincode ? "text-red-500 font-bold" : ""}>Pincode *</Label>
+              <Input
+                className={errors.pincode ? "border-red-500" : ""}
+                value={formData?.location?.pincode || ""}
+                onChange={(e) => updateNestedField("location.pincode", e.target.value)}
+              />
+              {errors.pincode && <p className="text-[10px] font-black text-red-500 uppercase">{errors.pincode}</p>}
+            </div>
+
+          </div>
+
+          {/* MAP */}
+
+          <div className="h-[260px] rounded-xl border overflow-hidden">
+            <LocationMap
+              setLocation={(coords: any) => updateNestedField("location.coordinates", coords)}
+            />
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+  );
+}
