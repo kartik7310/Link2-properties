@@ -8,10 +8,10 @@ import Step5Success from "./steps/Step5Success";
 import { ChevronRight, ChevronLeft, Check, Loader2 } from "lucide-react";
 import { toast } from "sonner";
 import { z } from "zod";
-import { 
-  commercialStep1Schema, 
-  commercialStep2Schema, 
-  commercialStep3Schema 
+import {
+  commercialStep1Schema,
+  commercialStep2Schema,
+  commercialStep3Schema
 } from "../../_lib/validations";
 
 const steps = [
@@ -77,7 +77,6 @@ export default function CommercialPropertyForm() {
   const [formData, setFormData] = useState<any>(initialFormData);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [errors, setErrors] = useState<any>({});
-  console.log("form data", formData);
 
   // Load from localStorage on mount
   useEffect(() => {
@@ -151,13 +150,13 @@ export default function CommercialPropertyForm() {
       if (err instanceof z.ZodError) {
         const newErrors: any = {};
         const errorMessages: string[] = [];
-        
+
         err.issues.forEach((e: any) => {
           const field = e.path[e.path.length - 1];
           newErrors[field] = e.message;
           errorMessages.push(e.message);
         });
-        
+
         setErrors(newErrors);
         toast.error("Validation Error", {
           description: errorMessages[0] + (errorMessages.length > 1 ? ` (+${errorMessages.length - 1} more)` : ""),

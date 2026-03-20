@@ -2,13 +2,18 @@
 
 import { MapContainer, TileLayer, Marker, useMapEvents } from "react-leaflet";
 import { useState } from "react";
+import L from "leaflet";
 
-export default function LocationMap({ setLocation }: any) {
+interface LocationMapProps {
+    setLocation: (location: { lat: number; lng: number }) => void;
+}
+
+export default function LocationMap({ setLocation }: LocationMapProps) {
     const [position, setPosition] = useState<[number, number]>([28.6139, 77.209]);
 
     function LocationMarker() {
         useMapEvents({
-            click(e: any) {
+            click(e: L.LeafletMouseEvent) {
                 const { lat, lng } = e.latlng;
                 setPosition([lat, lng]);
                 setLocation({ lat, lng });
