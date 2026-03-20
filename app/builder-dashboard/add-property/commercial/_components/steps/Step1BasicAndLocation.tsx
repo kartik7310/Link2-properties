@@ -5,7 +5,7 @@ import { Input } from "@/components/ui/input";
 import { Building2, Home, Landmark, Castle, MapPin, Loader2 } from "lucide-react";
 import dynamic from "next/dynamic";
 
-const LocationMap = dynamic(() => import("../Map"), { 
+const LocationMap = dynamic(() => import("../Map"), {
   ssr: false,
   loading: () => (
     <div className="h-full w-full bg-slate-100 flex items-center justify-center">

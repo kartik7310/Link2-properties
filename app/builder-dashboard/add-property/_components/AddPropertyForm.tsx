@@ -12,11 +12,11 @@ import { Button } from "@/components/ui/button";
 import { ChevronRight, ChevronLeft, Check, Loader2 } from "lucide-react";
 import { api } from "@/lib/api";
 import { toast } from "sonner"; // Assuming sonner is used for notifications
-import { 
-  residentialStep1Schema, 
-  residentialStep2Schema, 
-  residentialStep3Schema, 
-  residentialStep5Schema 
+import {
+  residentialStep1Schema,
+  residentialStep2Schema,
+  residentialStep3Schema,
+  residentialStep5Schema
 } from "../_lib/validations";
 import { z } from "zod";
 import { useRouter } from "next/navigation";
@@ -100,7 +100,7 @@ export default function AddPropertyForm() {
   // Save to localStorage on change
   useEffect(() => {
     if (currentStep < steps.length) {
-      console.log("residential form data", formData);
+
       localStorage.setItem("residential_property_form_data", JSON.stringify(formData));
       localStorage.setItem("residential_property_form_step", currentStep.toString());
     } else {
@@ -154,13 +154,13 @@ export default function AddPropertyForm() {
       if (err instanceof z.ZodError) {
         const newErrors: any = {};
         const errorMessages: string[] = [];
-        
+
         err.issues.forEach((e: any) => {
           const field = e.path[e.path.length - 1];
           newErrors[field] = e.message;
           errorMessages.push(e.message);
         });
-        
+
         setErrors(newErrors);
         toast.error("Validation Error", {
           description: errorMessages[0] + (errorMessages.length > 1 ? ` (+${errorMessages.length - 1} more)` : ""),
@@ -291,31 +291,31 @@ export default function AddPropertyForm() {
         {/* Form Content Wrapper */}
         <div className="mt-15 space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-500">
           {currentStep === 1 && (
-            <Step1BasicInfo 
-              formData={formData} 
-              updateNestedField={updateNestedField} 
+            <Step1BasicInfo
+              formData={formData}
+              updateNestedField={updateNestedField}
               errors={errors}
             />
           )}
           {currentStep === 2 && (
-            <Step2Location 
-              formData={formData} 
-              updateNestedField={updateNestedField} 
+            <Step2Location
+              formData={formData}
+              updateNestedField={updateNestedField}
               errors={errors}
             />
           )}
           {currentStep === 3 && (
-            <Step3Media 
-              formData={formData} 
-              updateNestedField={updateNestedField} 
+            <Step3Media
+              formData={formData}
+              updateNestedField={updateNestedField}
               errors={errors}
             />
           )}
           {currentStep === 4 && <Step4Amenities formData={formData} updateNestedField={updateNestedField} />}
           {currentStep === 5 && (
-            <Step5Pricing 
-              formData={formData} 
-              updateNestedField={updateNestedField} 
+            <Step5Pricing
+              formData={formData}
+              updateNestedField={updateNestedField}
               errors={errors}
             />
           )}
