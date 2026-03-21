@@ -8,20 +8,20 @@ export function proxy(request: NextRequest) {
   // Define public paths that don't require authentication
   const isPublicPath = pathname === '/login' || pathname === '/signup'
 
-  // If user has a cookie and is on login/signup, redirect to home
-  // (AuthContext will then redirect to the correct dashboard)
+  // If user has a cookie and visits login/signup, send them to root
+  // AuthContext will redirect them to their role-specific dashboard
   if (isPublicPath && token) {
     return NextResponse.redirect(new URL('/', request.url))
   }
 
-  // Dashboard protection is handled client-side via AuthContext + localStorage
-  // We do NOT block dashboard routes here because cookies may not be
-  // available in production (cross-domain), but localStorage + headers work fine.
+  // NOTE: We do NOT block dashboard routes here.
+  // In production, the token cookie is set by the backend (different domain),
+  // so this middleware (running on the frontend domain) can never see it.
+  // Dashboard auth is handled client-side by AuthContext via API calls.
 
   return NextResponse.next()
 }
 
-// See "Matching Paths" below to learn more
 export const config = {
   matcher: [
     '/login',

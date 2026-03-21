@@ -3,7 +3,7 @@ const BASE_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000/api/v
 export const api = async (endpoint: string, options: RequestInit = {}) => {
   const url = `${BASE_URL}${endpoint}`;
 
-  // Get token from localStorage for Authorization header
+  // Read token from localStorage for Authorization header (works in production)
   const token = typeof window !== "undefined" ? localStorage.getItem("token") : null;
 
   const defaultOptions: RequestInit = {
@@ -13,7 +13,8 @@ export const api = async (endpoint: string, options: RequestInit = {}) => {
       ...(token ? { Authorization: `Bearer ${token}` } : {}),
       ...options.headers,
     },
-    credentials: "include", // keep cookie fallback
+    // Also send cookies (works locally / same-domain)
+    credentials: "include",
   };
 
   const response = await fetch(url, defaultOptions);
