@@ -145,25 +145,23 @@ export default function AddPropertyForm() {
     if (!schema) return true;
 
     try {
-      console.log(`Validating Step ${step} with data:`, dataToValidate);
       schema.parse(dataToValidate);
       setErrors({});
       return true;
     } catch (err: any) {
-      console.error(`Validation Error (Step ${step}):`, err);
       if (err instanceof z.ZodError) {
         const newErrors: any = {};
         const errorMessages: string[] = [];
 
         err.issues.forEach((e: any) => {
-          const field = e.path[e.path.length - 1];
+          const field = e.path.length > 0 ? e.path[e.path.length - 1] : "_form";
           newErrors[field] = e.message;
           errorMessages.push(e.message);
         });
 
         setErrors(newErrors);
-        toast.error("Validation Error", {
-          description: errorMessages[0] + (errorMessages.length > 1 ? ` (+${errorMessages.length - 1} more)` : ""),
+        toast.error("Please fix the following:", {
+          description: errorMessages.join(", "),
         });
       }
       return false;
@@ -216,9 +214,13 @@ export default function AddPropertyForm() {
       }
 
       // 2. Submit to backend
+      const token = localStorage.getItem("token");
       const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000/api/v1"}/properties`, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          "Content-Type": "application/json",
+          ...(token ? { Authorization: `Bearer ${token}` } : {}),
+        },
         body: JSON.stringify(mappedData),
         credentials: "include",
       });

@@ -57,10 +57,14 @@ export default function Step3Media({ formData, updateNestedField, errors = {} }:
     });
 
     try {
+      const token = localStorage.getItem("token");
       const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000/api/v1"}/properties/upload`, {
         method: "POST",
         body: uploadFormData,
         credentials: "include",
+        headers: {
+          ...(token ? { Authorization: `Bearer ${token}` } : {}),
+        },
       });
 
       if (!response.ok) throw new Error("Upload failed");
