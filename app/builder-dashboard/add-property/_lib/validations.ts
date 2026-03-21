@@ -28,13 +28,20 @@ export const residentialStep3Schema = z.object({
   photos: z.array(z.any()).min(1, "At least one photo is required"),
 });
 
+// Helper: converts value to number, treats empty/NaN as undefined
+const toOptionalNumber = z.preprocess(
+  (v) => (v === "" || v === null || v === undefined ? undefined : Number(v)),
+  z.number().positive().optional()
+);
+
 export const residentialStep5Schema = z.object({
-  expectedPrice: z.union([z.string(), z.number()]).transform(v => Number(v)).optional(),
-  startingPrice: z.union([z.string(), z.number()]).transform(v => Number(v)).optional(),
-  availableUnits: z.union([z.string(), z.number()]).transform(v => Number(v)).optional(),
-  bookingAmount: z.union([z.string(), z.number()]).transform(v => Number(v)).optional(),
+  expectedPrice: toOptionalNumber,
+  startingPrice: toOptionalNumber,
+  availableUnits: toOptionalNumber,
+  bookingAmount: toOptionalNumber,
 }).refine(data => data.expectedPrice || data.startingPrice, {
-  message: "Price or Starting Price is required",
+  message: "Please enter a Starting Price or Expected Price",
+  path: ["startingPrice"],
 });
 
 // Commercial Specific Schemas
@@ -52,10 +59,11 @@ export const commercialStep2Schema = z.object({
 });
 
 export const commercialStep3Schema = z.object({
-  totalPrice: z.union([z.string(), z.number()]).transform(v => Number(v)).optional(),
-  expectedRent: z.union([z.string(), z.number()]).transform(v => Number(v)).optional(),
+  totalPrice: toOptionalNumber,
+  expectedRent: toOptionalNumber,
 }).refine(data => data.totalPrice || data.expectedRent, {
-  message: "Price or Rent is required",
+  message: "Please enter a Total Price or Expected Rent",
+  path: ["totalPrice"],
 });
 
 // Helper to get schema by step

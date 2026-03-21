@@ -35,11 +35,14 @@ export default function Step4Amenities({ formData, updateNestedField }: any) {
       Array.from(files).forEach((file) => {
         uploadFormData.append("files", file);
       });
-
+      const token = localStorage.getItem("token");
       const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000/api/v1"}/properties/upload`, {
         method: "POST",
         body: uploadFormData,
         credentials: "include",
+        headers: {
+          ...(token ? { Authorization: `Bearer ${token}` } : {}),
+        },
       });
 
       if (!response.ok) throw new Error("Upload failed");
