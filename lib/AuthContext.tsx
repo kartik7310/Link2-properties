@@ -34,13 +34,15 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
       // If user is logged in and on an auth page, redirect them
       const path = window.location.pathname;
       if (path === "/login" || path === "/signup" || path === "/") {
-        if (data.role === "SUPER_ADMIN" || data.role === "ADMIN") {
+        const role = (data.role || data.user?.role)?.toUpperCase() || "";
+        
+        if (role === "SUPER_ADMIN" || role === "ADMIN") {
           router.push("/admin-dashboard");
-        } else if (data.role === "SELLER") {
+        } else if (role === "SELLER") {
           router.push("/seller-dashboard");
-        } else if (data.role === "BUILDER") {
+        } else if (role === "BUILDER") {
           router.push("/builder-dashboard");
-        } else if (data.role === "BUYER") {
+        } else {
           router.push("/home");
         }
       }
@@ -64,14 +66,18 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
       setUser(data);
 
       // Redirect based on role
-      if (data.role === "SUPER_ADMIN" || data.role === "ADMIN") {
+      const role = (data.role || data.user?.role)?.toUpperCase() || "";
+      
+      if (role === "SUPER_ADMIN" || role === "ADMIN") {
         router.push("/admin-dashboard");
-      } else if (data.role === "SELLER") {
+      } else if (role === "SELLER") {
         router.push("/seller-dashboard");
-      } else if (data.role === "BUILDER") {
+      } else if (role === "BUILDER") {
         router.push("/builder-dashboard");
-      } else {
+      } else if (role === "BUYER") {
         router.push("/home");
+      } else {
+        router.push("/home"); // Default fallback
       }
     } catch (error: any) {
       throw error;
