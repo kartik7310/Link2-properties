@@ -21,6 +21,14 @@ interface AuthContextType {
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
+const getRoleRoute = (role: string) => {
+  const r = role?.toUpperCase();
+  if (r === "SUPER_ADMIN" || r === "ADMIN") return "/admin-dashboard";
+  if (r === "SELLER") return "/seller-dashboard";
+  if (r === "BUILDER") return "/builder-dashboard";
+  return "/home";
+};
+
 export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
   const [user, setUser] = useState<User | null>(null);
   const [isLoading, setIsLoading] = useState(true);
@@ -31,20 +39,11 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
       const data = await api("/auth/profile");
       setUser(data);
 
-      // If user is logged in and on an auth page, redirect them
+      // Only redirect from root "/" not from login/signup
+      // proxy.ts already handles login/signup redirect when token exists
       const path = window.location.pathname;
-      if (path === "/login" || path === "/signup" || path === "/") {
-        const role = (data.role || data.user?.role)?.toUpperCase() || "";
-        
-        if (role === "SUPER_ADMIN" || role === "ADMIN") {
-          router.push("/admin-dashboard");
-        } else if (role === "SELLER") {
-          router.push("/seller-dashboard");
-        } else if (role === "BUILDER") {
-          router.push("/builder-dashboard");
-        } else {
-          router.push("/home");
-        }
+      if (path === "/") {
+        router.push(getRoleRoute(data.role || data.user?.role));
       }
     } catch (error) {
       setUser(null);
@@ -63,22 +62,16 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
         method: "POST",
         body: JSON.stringify(credentials),
       });
+
       setUser(data);
 
-      // Redirect based on role
-      const role = (data.role || data.user?.role)?.toUpperCase() || "";
-      
-      if (role === "SUPER_ADMIN" || role === "ADMIN") {
-        router.push("/admin-dashboard");
-      } else if (role === "SELLER") {
-        router.push("/seller-dashboard");
-      } else if (role === "BUILDER") {
-        router.push("/builder-dashboard");
-      } else if (role === "BUYER") {
-        router.push("/home");
-      } else {
-        router.push("/home"); // Default fallback
-      }
+      const destination = getRoleRoute(data.role || data.user?.role);
+
+      // ✅ Hard redirect — ensures cookie is committed before
+      // proxy.ts checks it. router.push() is too fast and races
+      // against Set-Cookie header being committed by the browser.
+      window.location.href = destination;
+
     } catch (error: any) {
       throw error;
     }
@@ -90,14 +83,9 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
         method: "POST",
         body: JSON.stringify(userData),
       });
-      // After signup, we might want to log them in or redirect based on role
-      // If backend sends cookie, we can fetch profile and redirect
-      // For now, let's redirect to login for simplicity or home if auto-logged-in
+
       if (data) {
-        // Redirect based on role if possible, otherwise home or login
-        if (userData.role === "SELLER") router.push("/seller-dashboard");
-        else if (userData.role === "BUILDER") router.push("/builder-dashboard");
-        else router.push("/home");
+        window.location.href = getRoleRoute(userData.role);
       } else {
         router.push("/login");
       }
@@ -108,11 +96,9 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
 
   const logout = async () => {
     try {
-      // Assuming there's a logout endpoint that clears the cookie
-      // If not, we just clear the local state
-      // await api("/auth/logout", { method: "POST" });
+      await api("/auth/logout", { method: "POST" }); // clears cookie on backend
       setUser(null);
-      router.push("/login");
+      window.location.href = "/login"; // hard redirect on logout too
     } catch (error) {
       console.error("Logout failed", error);
     }
