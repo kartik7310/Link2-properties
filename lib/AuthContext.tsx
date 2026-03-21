@@ -39,11 +39,10 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
       const data = await api("/auth/profile");
       setUser(data);
 
-      // Only redirect from root "/" not from login/signup
-      // proxy.ts already handles login/signup redirect when token exists
+      // If user is logged in and on a public/auth page, redirect to dashboard
       const path = window.location.pathname;
-      if (path === "/") {
-        router.push(getRoleRoute(data.role || data.user?.role));
+      if (path === "/login" || path === "/signup" || path === "/") {
+        window.location.href = getRoleRoute(data.role || data.user?.role);
       }
     } catch (error) {
       setUser(null);
@@ -63,13 +62,13 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
         body: JSON.stringify(credentials),
       });
 
+      // Save token to localStorage for header-based auth
+      if (data.token) {
+        localStorage.setItem("token", data.token);
+      }
       setUser(data);
 
       const destination = getRoleRoute(data.role || data.user?.role);
-
-      // ✅ Hard redirect — ensures cookie is committed before
-      // proxy.ts checks it. router.push() is too fast and races
-      // against Set-Cookie header being committed by the browser.
       window.location.href = destination;
 
     } catch (error: any) {
@@ -85,6 +84,10 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
       });
 
       if (data) {
+        // Save token to localStorage for header-based auth
+        if (data.token) {
+          localStorage.setItem("token", data.token);
+        }
         window.location.href = getRoleRoute(userData.role);
       } else {
         router.push("/login");
@@ -96,9 +99,9 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
 
   const logout = async () => {
     try {
-      await api("/auth/logout", { method: "POST" }); // clears cookie on backend
+      localStorage.removeItem("token");
       setUser(null);
-      window.location.href = "/login"; // hard redirect on logout too
+      window.location.href = "/login";
     } catch (error) {
       console.error("Logout failed", error);
     }

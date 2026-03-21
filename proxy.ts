@@ -8,21 +8,15 @@ export function proxy(request: NextRequest) {
   // Define public paths that don't require authentication
   const isPublicPath = pathname === '/login' || pathname === '/signup'
 
-  // Define dashboard paths
-  const isDashboardPath =
-    pathname.startsWith('/admin-dashboard') ||
-    pathname.startsWith('/seller-dashboard') ||
-    pathname.startsWith('/builder-dashboard')
-
-  if (isDashboardPath && !token) {
-    return NextResponse.redirect(new URL('/login', request.url))
-  }
-
+  // If user has a cookie and is on login/signup, redirect to home
+  // (AuthContext will then redirect to the correct dashboard)
   if (isPublicPath && token) {
-    // If user is already logged in, redirect them to a common page
-    // The AuthContext on that page will then handle redirection to the specific dashboard
     return NextResponse.redirect(new URL('/', request.url))
   }
+
+  // Dashboard protection is handled client-side via AuthContext + localStorage
+  // We do NOT block dashboard routes here because cookies may not be
+  // available in production (cross-domain), but localStorage + headers work fine.
 
   return NextResponse.next()
 }
@@ -32,8 +26,5 @@ export const config = {
   matcher: [
     '/login',
     '/signup',
-    '/admin-dashboard/:path*',
-    '/seller-dashboard/:path*',
-    '/builder-dashboard/:path*',
   ],
 }
