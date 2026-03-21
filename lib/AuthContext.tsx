@@ -39,10 +39,10 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
       const data = await api("/auth/profile");
       setUser(data);
 
-      // If user is logged in and on a public/auth page, redirect to dashboard
+      // If user is logged in and on a public page, redirect to their dashboard
       const path = window.location.pathname;
       if (path === "/login" || path === "/signup" || path === "/") {
-        window.location.href = getRoleRoute(data.role || data.user?.role);
+        router.push(getRoleRoute(data.role || data.user?.role));
       }
     } catch (error) {
       setUser(null);
@@ -62,7 +62,7 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
         body: JSON.stringify(credentials),
       });
 
-      // Save token to localStorage for header-based auth
+      // Save token to localStorage so api.ts sends it via header
       if (data.token) {
         localStorage.setItem("token", data.token);
       }
@@ -84,7 +84,6 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
       });
 
       if (data) {
-        // Save token to localStorage for header-based auth
         if (data.token) {
           localStorage.setItem("token", data.token);
         }
