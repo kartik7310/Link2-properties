@@ -24,7 +24,7 @@ const AuthContext = createContext<AuthContextType | undefined>(undefined);
 const getRoleRoute = (role: string) => {
   const r = role?.toUpperCase();
   if (r === "SUPER_ADMIN" || r === "ADMIN") return "/admin-dashboard";
-  if (r === "SELLER") return "/seller-dashboard";
+  if (r === "SELLER") return "/seller";
   if (r === "BUILDER") return "/builder-dashboard";
   return "/home";
 };
