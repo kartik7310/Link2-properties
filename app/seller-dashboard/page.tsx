@@ -1,90 +1,55 @@
-import Link from "next/link"
-import { Store, LayoutDashboard, PlusCircle, List, Settings, LogOut } from "lucide-react"
+import { PlusCircle, List } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 
 export default function SellerDashboard() {
   return (
-    <div className="min-h-screen bg-background">
-      {/* Dashboard Sidebar Placeholder */}
-      <div className="flex h-screen overflow-hidden">
-        <aside className="w-64 border-r border-border bg-card hidden md:flex flex-col">
-          <div className="p-6 border-b border-border">
-            <div className="flex items-center gap-2">
-              <Store className="text-primary" size={24} />
-              <span className="font-bold text-xl uppercase tracking-tighter">Seller HUB</span>
+    <div className="space-y-8 animate-slideUp">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-gray-100 pb-6">
+        <div>
+          <h1 className="text-3xl font-bold text-gray-900 tracking-tight">Seller Dashboard</h1>
+          <p className="text-gray-500 text-lg mt-1">Welcome back! Here's an overview of your property listings.</p>
+        </div>
+        <Button className="flex items-center gap-2 bg-blue-600 hover:bg-blue-700 shadow-lg shadow-blue-100 rounded-xl px-6 h-12">
+          <PlusCircle size={18} />
+          List New Property
+        </Button>
+      </div>
+
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        {[
+          { label: "Active Listings", value: "12", color: "bg-blue-50 text-blue-600 border-blue-100" },
+          { label: "Total Views", value: "2.4k", color: "bg-green-50 text-green-600 border-green-100" },
+          { label: "New Leads", value: "48", color: "bg-orange-50 text-orange-600 border-orange-100" },
+        ].map((stat, i) => (
+          <div key={i} className="bg-white p-8 rounded-[2rem] border border-gray-100 shadow-sm hover:shadow-md transition-shadow">
+            <p className="text-sm font-semibold text-gray-400 uppercase tracking-wider">{stat.label}</p>
+            <p className="text-5xl font-bold mt-3 text-gray-900">{stat.value}</p>
+            <div className={cn("mt-6 text-xs font-bold px-3 py-1.5 rounded-full inline-block border", stat.color)}>
+              +12% from last month
             </div>
           </div>
-          <nav className="flex-1 p-4 space-y-2">
-            <Link href="#" className="flex items-center gap-3 p-3 rounded-lg bg-primary text-primary-foreground font-medium">
-              <LayoutDashboard size={20} />
-              Dashboard
-            </Link>
-            <Link href="#" className="flex items-center gap-3 p-3 rounded-lg hover:bg-muted transition-colors text-muted-foreground hover:text-foreground">
-              <PlusCircle size={20} />
-              Add Property
-            </Link>
-            <Link href="#" className="flex items-center gap-3 p-3 rounded-lg hover:bg-muted transition-colors text-muted-foreground hover:text-foreground">
-              <List size={20} />
-              My Listings
-            </Link>
-            <Link href="#" className="flex items-center gap-3 p-3 rounded-lg hover:bg-muted transition-colors text-muted-foreground hover:text-foreground">
-              <Settings size={20} />
-              Settings
-            </Link>
-          </nav>
-          <div className="p-4 border-t border-border">
-            <Link href="/login" className="flex items-center gap-3 p-3 rounded-lg hover:bg-destructive/10 transition-colors text-destructive">
-              <LogOut size={20} />
-              Logout
-            </Link>
+        ))}
+      </div>
+
+      <div className="bg-white rounded-[2rem] border border-gray-100 overflow-hidden shadow-sm">
+        <div className="p-8 border-b border-gray-50 bg-gray-50/50">
+          <h2 className="font-bold text-xl text-gray-900 leading-none">Recent Activity</h2>
+        </div>
+        <div className="p-16 text-center space-y-6">
+          <div className="w-20 h-20 bg-gray-50 rounded-full flex items-center justify-center mx-auto text-gray-400">
+            <List size={36} />
           </div>
-        </aside>
-
-        <main className="flex-1 overflow-y-auto p-8">
-          <div className="max-w-5xl mx-auto space-y-8 animate-slideUp">
-            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-border pb-6">
-              <div>
-                <h1 className="text-3xl font-bold">Seller Dashboard</h1>
-                <p className="text-muted-foreground text-lg">Welcome back! Here&apos;s an overview of your property listings.</p>
-              </div>
-              <Button className="flex items-center gap-2">
-                <PlusCircle size={18} />
-                List New Property
-              </Button>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              {[
-                { label: "Active Listings", value: "12", color: "bg-blue-500/10 text-blue-600" },
-                { label: "Total Views", value: "2.4k", color: "bg-green-500/10 text-green-600" },
-                { label: "New Leads", value: "48", color: "bg-orange-500/10 text-orange-600" },
-              ].map((stat, i) => (
-                <div key={i} className="bg-card p-6 rounded-2xl border border-border shadow-sm">
-                  <p className="text-sm font-medium text-muted-foreground">{stat.label}</p>
-                  <p className="text-4xl font-bold mt-2">{stat.value}</p>
-                  <div className={cn("mt-4 text-xs font-semibold px-2 py-1 rounded-full inline-block", stat.color)}>
-                    +12% from last month
-                  </div>
-                </div>
-              ))}
-            </div>
-
-            <div className="bg-card rounded-2xl border border-border overflow-hidden shadow-sm">
-              <div className="p-6 border-b border-border bg-muted/30">
-                <h2 className="font-bold text-xl">Recent Activity</h2>
-              </div>
-              <div className="p-12 text-center space-y-4">
-                <div className="w-16 h-16 bg-muted rounded-full flex items-center justify-center mx-auto text-muted-foreground">
-                  <List size={32} />
-                </div>
-                <p className="text-muted-foreground">No recent inquiries to show.</p>
-                <Button variant="outline">View All Listings</Button>
-              </div>
-            </div>
+          <div className="max-w-xs mx-auto">
+            <p className="text-gray-900 font-semibold">No recent inquiries</p>
+            <p className="text-gray-500 text-sm mt-2">When you get new leads or inquiries, they will appear here.</p>
           </div>
-        </main>
+          <Button variant="outline" className="rounded-xl px-8 border-gray-200 hover:bg-gray-50">
+            View All Listings
+          </Button>
+        </div>
       </div>
     </div>
   )
 }
+
