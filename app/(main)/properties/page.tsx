@@ -1,5 +1,5 @@
 "use client";
-import { useState, useEffect, useCallback, useRef } from "react";
+import { useState, useEffect, useCallback, useRef, Suspense } from "react";
 import { useSearchParams, useRouter, usePathname } from "next/navigation";
 import Breadcrumb from "./_components/Breadcrumb";
 import PropertyFilters from "./_components/PropertyFilters";
@@ -9,7 +9,7 @@ import { api } from "@/lib/api";
 
 const ITEMS_PER_PAGE = 9;
 
-export default function PropertiesPage() {
+function PropertiesContent() {
     const searchParams = useSearchParams();
     const router = useRouter();
     const pathname = usePathname();
@@ -132,4 +132,16 @@ export default function PropertiesPage() {
             </div>
         </main>
     );
-}
+}
+
+export default function PropertiesPage() {
+    return (
+        <Suspense fallback={
+            <div className="flex justify-center items-center py-20 min-h-screen">
+                <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-[#1a3c6e]"></div>
+            </div>
+        }>
+            <PropertiesContent />
+        </Suspense>
+    );
+}
