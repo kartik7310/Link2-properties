@@ -8,6 +8,7 @@ export interface DashboardSummary {
   totalBuilders: number;
   totalSellers: number;
   totalBuyers: number;
+  totalBrokers: number;
   totalProperties: number;
 }
 

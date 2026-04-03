@@ -8,7 +8,7 @@ interface User {
   _id: string;
   name: string;
   email: string;
-  role: "BUYER" | "SELLER" | "SUPER_ADMIN" | "BUILDER";
+  role: "BUYER" | "SELLER" | "SUPER_ADMIN" | "BUILDER" | "BROKER";
 }
 
 interface AuthContextType {
@@ -26,6 +26,7 @@ const getRoleRoute = (role: string) => {
   if (r === "SUPER_ADMIN" || r === "ADMIN") return "/admin-dashboard";
   if (r === "SELLER") return "/seller";
   if (r === "BUILDER") return "/builder-dashboard";
+  if (r === "BROKER") return "/broker";
   return "/home";
 };
 

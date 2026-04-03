@@ -3,7 +3,7 @@
 import { useState } from "react"
 import Link from "next/link"
 import { useRouter } from "next/navigation"
-import { Eye, EyeOff, Mail, Lock, User, ShieldCheck, ShoppingBag, Store, Hammer } from "lucide-react"
+import { Eye, EyeOff, Mail, Lock, User, ShieldCheck, ShoppingBag, Store, Hammer, Briefcase } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Field, FieldLabel, FieldGroup } from "@/components/ui/field"
@@ -14,7 +14,7 @@ export default function SignupPage() {
   const { signup } = useAuth()
   const router = useRouter()
   const [showPassword, setShowPassword] = useState(false)
-  const [role, setRole] = useState<"BUYER" | "SELLER" | "BUILDER">("BUYER")
+  const [role, setRole] = useState<"BUYER" | "SELLER" | "BUILDER" | "BROKER">("BUYER")
   const [name, setName] = useState("")
   const [email, setEmail] = useState("")
   const [password, setPassword] = useState("")
@@ -52,12 +52,12 @@ export default function SignupPage() {
             )}
 
             {/* Role Selection */}
-            <FieldGroup className="flex flex-row gap-2">
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
               <button
                 type="button"
                 onClick={() => setRole("BUYER")}
                 className={cn(
-                  "flex-1 flex flex-col items-center justify-center p-3 rounded-xl border transition-all gap-2",
+                  "flex flex-col items-center justify-center p-3 rounded-xl border transition-all gap-2",
                   role === "BUYER" 
                     ? "bg-primary text-primary-foreground border-primary shadow-md" 
                     : "bg-background border-border hover:border-primary/50"
@@ -70,7 +70,7 @@ export default function SignupPage() {
                 type="button"
                 onClick={() => setRole("SELLER")}
                 className={cn(
-                  "flex-1 flex flex-col items-center justify-center p-3 rounded-xl border transition-all gap-2",
+                  "flex flex-col items-center justify-center p-3 rounded-xl border transition-all gap-2",
                   role === "SELLER" 
                     ? "bg-primary text-primary-foreground border-primary shadow-md" 
                     : "bg-background border-border hover:border-primary/50"
@@ -83,7 +83,7 @@ export default function SignupPage() {
                 type="button"
                 onClick={() => setRole("BUILDER")}
                 className={cn(
-                  "flex-1 flex flex-col items-center justify-center p-3 rounded-xl border transition-all gap-2",
+                  "flex flex-col items-center justify-center p-3 rounded-xl border transition-all gap-2",
                   role === "BUILDER" 
                     ? "bg-primary text-primary-foreground border-primary shadow-md" 
                     : "bg-background border-border hover:border-primary/50"
@@ -92,7 +92,20 @@ export default function SignupPage() {
                 <Hammer size={20} />
                 <span className="text-xs font-medium">Builder</span>
               </button>
-            </FieldGroup>
+              <button
+                type="button"
+                onClick={() => setRole("BROKER")}
+                className={cn(
+                  "flex flex-col items-center justify-center p-3 rounded-xl border transition-all gap-2",
+                  role === "BROKER" 
+                    ? "bg-primary text-primary-foreground border-primary shadow-md" 
+                    : "bg-background border-border hover:border-primary/50"
+                )}
+              >
+                <Briefcase size={20} />
+                <span className="text-xs font-medium">Broker</span>
+              </button>
+            </div>
 
             <Field>
               <FieldLabel>Full Name</FieldLabel>

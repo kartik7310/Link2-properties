@@ -8,6 +8,7 @@ import {
   AlertCircle,
   Home,
   UserCheck,
+  Briefcase,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import Sidebar from "./_components/Sidebar";
@@ -88,6 +89,12 @@ export default function AdminDashboard() {
                     value={data.summary.totalBuyers}
                     iconBg="rgba(59,130,246,0.12)"
                     icon={<Home size={22} className="text-blue-500" />}
+                  />
+                  <DashboardSummaryCard
+                    label="Total Brokers"
+                    value={data.summary.totalBrokers}
+                    iconBg="rgba(249,115,22,0.12)"
+                    icon={<Briefcase size={22} className="text-orange-500" />}
                   />
                   <DashboardSummaryCard
                     label="Total Properties"

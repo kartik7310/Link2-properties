@@ -87,7 +87,7 @@ export default function Navbar() {
         {user ? (
           <div className="flex items-center gap-4">
             <Link
-              href={user.role === 'SUPER_ADMIN' ? '/admin-dashboard' : user.role === 'SELLER' ? '/seller' : user.role === 'BUILDER' ? '/builder-dashboard' : '/profile'}
+              href={user.role === 'SUPER_ADMIN' ? '/admin-dashboard' : user.role === 'SELLER' ? '/seller' : user.role === 'BUILDER' ? '/builder-dashboard' : user.role === 'BROKER' ? '/broker' : '/profile'}
               className="flex items-center gap-2 group"
             >
               <div className={`w-8 h-8 rounded-full flex items-center justify-center border ${isTransparent ? 'border-white/50 text-white' : 'border-purple-200 text-purple-600 bg-purple-50'}`}>
