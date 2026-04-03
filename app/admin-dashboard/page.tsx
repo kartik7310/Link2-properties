@@ -1,123 +1,121 @@
-import Link from "next/link"
-import { ShieldCheck, LayoutDashboard, Users, Building, BarChart3, Settings, LogOut } from "lucide-react"
-import { Button } from "@/components/ui/button"
-import { cn } from "@/lib/utils"
+"use client";
+
+import {
+  Users,
+  Building,
+  BarChart3,
+  Loader2,
+  AlertCircle,
+  Home,
+  UserCheck,
+  Briefcase,
+} from "lucide-react";
+import { Button } from "@/components/ui/button";
+import Sidebar from "./_components/Sidebar";
+import DashboardSummaryCard from "./_components/DashboardSummaryCard";
+import PropertyTypeChart from "./_components/PropertyTypeChart";
+import { useDashboardData } from "./_components/useDashboardData";
 
 export default function AdminDashboard() {
+  const { data, isLoading, error } = useDashboardData();
+
   return (
     <div className="min-h-screen bg-background">
-      {/* Admin Sidebar Placeholder */}
       <div className="flex h-screen overflow-hidden">
-        <aside className="w-64 border-r border-border bg-card hidden md:flex flex-col">
-          <div className="p-6 border-b border-border">
-            <div className="flex items-center gap-2">
-              <ShieldCheck className="text-primary" size={24} />
-              <span className="font-bold text-xl uppercase tracking-tighter">Admin Panel</span>
-            </div>
-          </div>
-          <nav className="flex-1 p-4 space-y-2">
-            <Link href="#" className="flex items-center gap-3 p-3 rounded-lg bg-primary text-primary-foreground font-medium">
-              <LayoutDashboard size={20} />
-              Overview
-            </Link>
-            <Link href="#" className="flex items-center gap-3 p-3 rounded-lg hover:bg-muted transition-colors text-muted-foreground hover:text-foreground">
-              <Users size={20} />
-              User Management
-            </Link>
-            <Link href="#" className="flex items-center gap-3 p-3 rounded-lg hover:bg-muted transition-colors text-muted-foreground hover:text-foreground">
-              <Building size={20} />
-              Property Audit
-            </Link>
-            <Link href="#" className="flex items-center gap-3 p-3 rounded-lg hover:bg-muted transition-colors text-muted-foreground hover:text-foreground">
-              <BarChart3 size={20} />
-              Analytics
-            </Link>
-            <Link href="#" className="flex items-center gap-3 p-3 rounded-lg hover:bg-muted transition-colors text-muted-foreground hover:text-foreground">
-              <Settings size={20} />
-              System Settings
-            </Link>
-          </nav>
-          <div className="p-4 border-t border-border">
-            <Link href="/login" className="flex items-center gap-3 p-3 rounded-lg hover:bg-destructive/10 transition-colors text-destructive">
-              <LogOut size={20} />
-              Logout
-            </Link>
-          </div>
-        </aside>
+        <Sidebar />
 
-        <main className="flex-1 overflow-y-auto p-8 bg-muted/10">
-          <div className="max-w-6xl mx-auto space-y-8 animate-slideUp">
-            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <main className="flex-1 overflow-y-auto p-4 sm:p-6 md:p-8 bg-muted/10">
+          <div className="max-w-6xl mx-auto space-y-6 sm:space-y-8 animate-slideUp">
+            {/* Header */}
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-10 md:pt-0">
               <div>
-                <h1 className="text-3xl font-bold tracking-tight text-foreground">Admin Overview</h1>
-                <p className="text-muted-foreground text-lg">Manage users, audit properties and monitor system health.</p>
+                <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-foreground">
+                  Admin Overview
+                </h1>
+                <p className="text-muted-foreground text-base sm:text-lg">
+                  Manage users, audit properties and monitor system health.
+                </p>
               </div>
               <div className="flex items-center gap-3">
-                <Button variant="outline">Export Reports</Button>
-                <Button className="bg-primary text-primary-foreground">System Health: OK</Button>
+                <Button variant="outline" className="text-sm">
+                  Export Reports
+                </Button>
+                <Button className="bg-primary text-primary-foreground text-sm">
+                  System Health: OK
+                </Button>
               </div>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-              {[
-                { label: "Total Users", value: "1,248", change: "+14%", icon: <Users className="text-blue-500" /> },
-                { label: "Pending Approvals", value: "26", change: "-5%", icon: <Building className="text-orange-500" /> },
-                { label: "Total Revenue", value: "₹4.2M", change: "+22%", icon: <BarChart3 className="text-green-500" /> },
-                { label: "Active Sessions", value: "142", change: "+8%", icon: <ShieldCheck className="text-purple-500" /> },
-              ].map((stat, i) => (
-                <div key={i} className="bg-card p-6 rounded-2xl border border-border shadow-md hover:shadow-lg transition-shadow duration-300">
-                  <div className="flex items-center justify-between mb-4">
-                    <div className="p-2 bg-background rounded-lg border border-border">
-                      {stat.icon}
-                    </div>
-                    <span className={cn(
-                      "text-xs font-bold px-2 py-1 rounded-full",
-                      stat.change.startsWith("+") ? "bg-green-500/10 text-green-600" : "bg-red-500/10 text-red-600"
-                    )}>
-                      {stat.change}
-                    </span>
-                  </div>
-                  <p className="text-sm font-medium text-muted-foreground">{stat.label}</p>
-                  <p className="text-3xl font-bold mt-1 tracking-tight">{stat.value}</p>
-                </div>
-              ))}
-            </div>
+            {/* Error State */}
+            {error && (
+              <div className="bg-destructive/10 border border-destructive/30 rounded-xl p-4 flex items-center gap-3 text-destructive">
+                <AlertCircle size={20} />
+                <p className="text-sm font-medium">{error}</p>
+              </div>
+            )}
 
-            <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-              <div className="lg:col-span-2 bg-card rounded-2xl border border-border shadow-md h-96 flex flex-col">
-                <div className="p-6 border-b border-border flex items-center justify-between">
-                  <h2 className="font-bold text-xl">User Growth</h2>
-                  <select className="bg-background border border-border rounded-md text-sm p-1">
-                    <option>Last 30 days</option>
-                    <option>Last 6 months</option>
-                  </select>
-                </div>
-                <div className="flex-1 flex items-center justify-center text-muted-foreground italic">
-                  [Chart Visualization Placeholder]
-                </div>
+            {/* Loading State */}
+            {isLoading && (
+              <div className="flex items-center justify-center py-20">
+                <Loader2 className="w-8 h-8 animate-spin text-primary" />
               </div>
-              <div className="bg-card rounded-2xl border border-border shadow-md h-96 flex flex-col">
-                <div className="p-6 border-b border-border">
-                  <h2 className="font-bold text-xl">Recent Notifications</h2>
+            )}
+
+            {/* Dashboard Content */}
+            {!isLoading && data && (
+              <>
+                {/* Summary Cards — 3 per row max */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                  <DashboardSummaryCard
+                    label="Total Users"
+                    value={data.summary.totalUsers}
+                    iconBg="rgba(99,102,241,0.12)"
+                    icon={<Users size={22} className="text-indigo-500" />}
+                  />
+                  <DashboardSummaryCard
+                    label="Total Builders"
+                    value={data.summary.totalBuilders}
+                    iconBg="rgba(245,158,11,0.12)"
+                    icon={<Building size={22} className="text-amber-500" />}
+                  />
+                  <DashboardSummaryCard
+                    label="Total Sellers"
+                    value={data.summary.totalSellers}
+                    iconBg="rgba(16,185,129,0.12)"
+                    icon={<UserCheck size={22} className="text-emerald-500" />}
+                  />
+                  <DashboardSummaryCard
+                    label="Total Buyers"
+                    value={data.summary.totalBuyers}
+                    iconBg="rgba(59,130,246,0.12)"
+                    icon={<Home size={22} className="text-blue-500" />}
+                  />
+                  <DashboardSummaryCard
+                    label="Total Brokers"
+                    value={data.summary.totalBrokers}
+                    iconBg="rgba(249,115,22,0.12)"
+                    icon={<Briefcase size={22} className="text-orange-500" />}
+                  />
+                  <DashboardSummaryCard
+                    label="Total Properties"
+                    value={data.summary.totalProperties}
+                    iconBg="rgba(139,92,246,0.12)"
+                    icon={<BarChart3 size={22} className="text-violet-500" />}
+                  />
                 </div>
-                <div className="flex-1 p-6 space-y-4 overflow-y-auto">
-                  {[1, 2, 3, 4].map((_, i) => (
-                    <div key={i} className="flex gap-3 pb-4 border-b border-border last:border-0">
-                      <div className="w-10 h-10 rounded-full bg-primary/10 flex-shrink-0 flex items-center justify-center text-primary text-xs font-bold">
-                        US
-                      </div>
-                      <div>
-                        <p className="text-sm font-medium">New seller registered</p>
-                        <p className="text-xs text-muted-foreground">2 minutes ago</p>
-                      </div>
-                    </div>
-                  ))}
+
+                {/* Property Type Analytics Chart */}
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                  <PropertyTypeChart
+                    listingTypeAnalytics={data.listingTypeAnalytics}
+                    bhkAnalytics={data.bhkAnalytics}
+                  />
                 </div>
-              </div>
-            </div>
+              </>
+            )}
           </div>
         </main>
       </div>
     </div>
-  )
+  );
 }

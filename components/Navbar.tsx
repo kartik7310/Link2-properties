@@ -39,8 +39,8 @@ export default function Navbar() {
   return (
     <nav
       className={`w-full z-50 flex items-center justify-between px-4 md:px-8 py-4 transition-all duration-300 fixed top-0 left-0 right-0 ${isTransparent
-          ? "bg-transparent"
-          : "bg-white border-b border-gray-100 shadow-sm"
+        ? "bg-transparent"
+        : "bg-white border-b border-gray-100 shadow-sm"
         }`}
     >
       {/* Logo */}
@@ -62,10 +62,10 @@ export default function Navbar() {
               key={link.href}
               href={link.href}
               className={`text-sm font-semibold transition-colors ${isActive && !isTransparent
-                  ? "text-purple-600 border-b-2 border-purple-600 pb-0.5"
-                  : isTransparent
-                    ? "text-white/80 hover:text-white"
-                    : "text-gray-500 hover:text-purple-600"
+                ? "text-purple-600 border-b-2 border-purple-600 pb-0.5"
+                : isTransparent
+                  ? "text-white/80 hover:text-white"
+                  : "text-gray-500 hover:text-purple-600"
                 }`}
             >
               {link.label}
@@ -79,15 +79,15 @@ export default function Navbar() {
         <Search
           size={20}
           className={`cursor-pointer ${isTransparent
-              ? "text-white hover:text-purple-300"
-              : "text-gray-500 hover:text-purple-600"
+            ? "text-white hover:text-purple-300"
+            : "text-gray-500 hover:text-purple-600"
             }`}
         />
 
         {user ? (
           <div className="flex items-center gap-4">
             <Link
-              href={user.role === 'SUPER_ADMIN' ? '/admin-dashboard' : user.role === 'SELLER' ? '/seller-dashboard' : user.role === 'BUILDER' ? '/builder-dashboard' : '/profile'}
+              href={user.role === 'SUPER_ADMIN' ? '/admin-dashboard' : user.role === 'SELLER' ? '/seller' : user.role === 'BUILDER' ? '/builder-dashboard' : user.role === 'BROKER' ? '/broker' : '/profile'}
               className="flex items-center gap-2 group"
             >
               <div className={`w-8 h-8 rounded-full flex items-center justify-center border ${isTransparent ? 'border-white/50 text-white' : 'border-purple-200 text-purple-600 bg-purple-50'}`}>
@@ -154,7 +154,7 @@ export default function Navbar() {
                 </div>
               </div>
             )}
-            
+
             {navLinks.map((link) => (
               <Link
                 key={link.href}
@@ -209,4 +209,4 @@ export default function Navbar() {
       )}
     </nav>
   );
-}
+}

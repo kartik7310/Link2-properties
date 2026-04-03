@@ -63,7 +63,7 @@ export default function Step1BasicAndLocation({ formData, updateNestedField, err
 
           {/* I Am */}
 
-          <div className={`rounded-xl border bg-white p-4 md:p-6 shadow-sm ${errors.userType ? "border-red-500 ring-1 ring-red-500" : "border-slate-200"}`}>
+          {/* <div className={`rounded-xl border bg-white p-4 md:p-6 shadow-sm ${errors.userType ? "border-red-500 ring-1 ring-red-500" : "border-slate-200"}`}>
             <h3 className={`font-semibold mb-4 text-sm md:text-base ${errors.userType ? "text-red-600" : "text-slate-800"}`}>I Am</h3>
 
             <div className="flex flex-col sm:flex-row gap-3">
@@ -82,7 +82,7 @@ export default function Step1BasicAndLocation({ formData, updateNestedField, err
               ))}
             </div>
             {errors.userType && <p className="mt-2 text-[10px] font-black text-red-500 uppercase">{errors.userType}</p>}
-          </div>
+          </div> */}
 
           {/* Property Category */}
 

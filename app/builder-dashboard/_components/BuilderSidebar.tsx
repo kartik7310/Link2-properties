@@ -58,7 +58,7 @@ export default function BuilderSidebar({ isOpen, onClose }: { isOpen: boolean; o
         <>
             {/* Mobile Overlay */}
             {isOpen && (
-                <div 
+                <div
                     className="fixed inset-0 bg-black/50 z-40 lg:hidden backdrop-blur-sm transition-opacity"
                     onClick={onClose}
                 />
