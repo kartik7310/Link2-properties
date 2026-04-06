@@ -1,53 +1,66 @@
 "use client";
 
-import { useState, useMemo } from "react";
-import { Search, Plus } from "lucide-react";
+import { useState, useMemo, useEffect } from "react";
+import { Search, Plus, Loader2 } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { ProjectCard } from "../_components/MyProjectCard";
-import { MOCK_PROJECTS } from "@/app/mock-data/projectMockData";
+import ProjectCard from "../_components/ProjectCard";
 import { Project } from "@/app/mock-data/projectMockData";
 import { useRouter } from "next/navigation";
-type TabValue = "all" | "live" | "draft";
+import { api } from "@/lib/api";
+
+type TabValue = "ALL" | "LIVE" | "DRAFT";
 
 const TABS: { label: string; value: TabValue }[] = [
-    { label: "All", value: "all" },
-    { label: "Live", value: "live" },
-    { label: "Draft", value: "draft" },
+    { label: "All", value: "ALL" },
+    { label: "Live", value: "LIVE" },
+    { label: "Draft", value: "DRAFT" },
 ];
 
 export default function MyProjectsPage() {
     const router = useRouter();
-    const [activeTab, setActiveTab] = useState<TabValue>("all");
+    const [activeTab, setActiveTab] = useState<TabValue>("ALL");
     const [search, setSearch] = useState("");
+    const [projects, setProjects] = useState<Project[]>([]);
+    const [loading, setLoading] = useState(true);
 
-    // TODO: Replace MOCK_PROJECTS with API data
-    // const { data: projects, isLoading } = useQuery({ queryKey: ['projects'], queryFn: fetchProjects })
-    const projects: Project[] = MOCK_PROJECTS;
+    useEffect(() => {
+        const fetchProjects = async () => {
+            try {
+                const data = await api("/properties/my");
+                setProjects(data);
+            } catch (error) {
+                console.error("Error fetching projects:", error);
+            } finally {
+                setLoading(false);
+            }
+        };
+        fetchProjects();
+    }, []);
 
     const filtered = useMemo(() => {
         return projects.filter((p) => {
-            const matchesTab = activeTab === "all" || p.status === activeTab;
+            const matchesTab =
+                activeTab === "ALL" ||
+                (activeTab === "LIVE" && (p.status === "LIVE" || p.status === "PUBLISHED")) ||
+                (activeTab === "DRAFT" && p.status === "DRAFT");
             const matchesSearch =
                 search.trim() === "" ||
                 p.title.toLowerCase().includes(search.toLowerCase()) ||
-                p.location.toLowerCase().includes(search.toLowerCase());
+                p.location?.city?.toLowerCase().includes(search.toLowerCase());
             return matchesTab && matchesSearch;
         });
     }, [projects, activeTab, search]);
 
-    const handleView = (id: number) => {
-        // TODO: router.push(`/projects/${id}`)
-        console.log("View project", id);
+    const handleView = (id: string) => {
+        router.push(`/properties/${id}`);
     };
 
-    const handleEdit = (id: number) => {
-        // TODO: router.push(`/projects/${id}/edit`)
-        console.log("Edit project", id);
+    const handleEdit = (id: string) => {
+        router.push(`/broker/add-property?id=${id}`);
     };
 
     const handleAddNew = () => {
-        // TODO: router.push('/projects/new')
-        router.push("/builder-dashboard/add-property");
+        router.push("/broker/add-property");
     };
 
     return (
@@ -103,11 +116,15 @@ export default function MyProjectsPage() {
                 </div>
 
                 {/* ── Grid ── */}
-                {filtered.length > 0 ? (
+                {loading ? (
+                    <div className="flex justify-center py-24">
+                        <Loader2 className="w-8 h-8 animate-spin text-blue-600" />
+                    </div>
+                ) : filtered.length > 0 ? (
                     <div className="grid grid-cols-2 gap-4 border border-gray-200 bg-white rounded-lg p-7">
                         {filtered.map((project) => (
                             <ProjectCard
-                                key={project.id}
+                                key={project._id}
                                 project={project}
                                 onView={handleView}
                                 onEdit={handleEdit}
