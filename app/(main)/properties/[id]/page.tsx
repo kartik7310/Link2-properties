@@ -21,6 +21,7 @@ import PropertyGrid from "./_components/PropertyGrid";
 import { allProperties as mockAllProperties } from "@/app/mock-data/mockData2";
 import Breadcrumb from "../_components/Breadcrumb";
 import { api } from "@/lib/api";
+import { toast } from "sonner";
 
 const TABS = ["OVERVIEW", "AMENITIES", "FLOOR PLANS", "ABOUT BUILDER"];
 
@@ -341,28 +342,52 @@ export default function PropertyDetailPage() {
                             CONTACT BUILDER
                         </h3>
 
-                        <div className="space-y-4 mb-6">
+                        <form onSubmit={async (e) => {
+                            e.preventDefault();
+                            const formData = new FormData(e.currentTarget);
+                            const data = {
+                                propertyId: id,
+                                buyerName: formData.get("buyerName"),
+                                buyerMobile: formData.get("buyerMobile"),
+                                message: formData.get("message"),
+                            };
+
+                            try {
+                                const response = await api("/leads", {
+                                    method: "POST",
+                                    body: JSON.stringify(data),
+                                });
+                                toast.success(response.message || "Your inquiry has been sent to the property owner.");
+                                (e.target as HTMLFormElement).reset();
+                            } catch (err: any) {
+                                toast.error(err.message || "Failed to send inquiry.");
+                            }
+                        }} className="space-y-4 mb-6">
                             <input
                                 type="text"
+                                name="buyerName"
+                                required
                                 placeholder="Your Name"
                                 className="w-full h-11 border border-gray-200 rounded px-4 text-xs font-medium outline-none focus:border-[#1e3a5f] transition-colors placeholder:text-gray-400"
                             />
                             <input
                                 type="tel"
+                                name="buyerMobile"
+                                required
                                 placeholder="Your Mobile"
                                 className="w-full h-11 border border-gray-200 rounded px-4 text-xs font-medium outline-none focus:border-[#1e3a5f] transition-colors placeholder:text-gray-400"
                             />
                             <textarea
+                                name="message"
                                 placeholder="Your Message"
                                 rows={4}
                                 className="w-full border border-gray-200 rounded p-4 text-xs font-medium outline-none focus:border-[#1e3a5f] transition-colors placeholder:text-gray-400 resize-none"
                                 defaultValue={`Hi, I am interested in "${title}". Please provide more information.`}
                             />
-                        </div>
-
-                        <button className="w-full bg-[#1e3a5f] hover:bg-[#16304f] text-white text-[11px] font-bold py-3.5 rounded tracking-widest transition-all mb-6 shadow-md">
-                            SEND INQUIRY
-                        </button>
+                            <button type="submit" className="w-full bg-[#1e3a5f] hover:bg-[#16304f] text-white text-[11px] font-bold py-3.5 rounded tracking-widest transition-all shadow-md">
+                                SEND INQUIRY
+                            </button>
+                        </form>
 
                         <div className="flex items-center gap-4 bg-[#f8fafc] p-4 rounded border border-gray-100 group cursor-pointer hover:border-[#1e3a5f] transition-colors">
                             <div className="w-12 h-12 bg-[#243b6e] rounded-full flex items-center justify-center text-white shadow-lg group-hover:scale-110 transition-transform">

@@ -56,11 +56,10 @@ export default function Step4Amenities({ formData, setFormData }: any) {
         {amenitiesList.map((amenity) => (
           <label
             key={amenity.id}
-            className={`flex cursor-pointer items-center gap-3 rounded-lg border p-4 transition-all ${
-              hasAmenity(amenity.id)
+            className={`flex cursor-pointer items-center gap-3 rounded-lg border p-4 transition-all ${hasAmenity(amenity.id)
                 ? "border-blue-500 bg-blue-50 text-blue-800 shadow-sm"
                 : "border-slate-200 bg-white text-slate-600 hover:border-slate-300 hover:bg-slate-50"
-            }`}
+              }`}
           >
             <div className="relative flex items-center justify-center">
               <Checkbox

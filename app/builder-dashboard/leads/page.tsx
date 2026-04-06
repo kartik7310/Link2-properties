@@ -1,62 +1,86 @@
 "use client";
 
-import { useState, useMemo, useEffect } from "react";
-import { ChevronDown, ChevronRight, X } from "lucide-react";
+import { useState, useEffect, useCallback } from "react";
+import { ChevronDown, ChevronRight, X, Loader2 } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { StatusBadge } from "./_components/Statusbadge";
-import { MOCK_LEADS, Lead, TabFilter } from "@/app/mock-data/mockLeadData";
+import { TabFilter } from "@/app/mock-data/mockLeadData";
+import { api } from "@/lib/api";
+import { toast } from "sonner";
 
 const TABS: TabFilter[] = ["All", "New", "Contacted", "Interested", "Not Interested"];
+const STATUS_OPTIONS = ["New", "Contacted", "Interested", "Not Interested"];
 const ROWS_PER_PAGE = 10;
 
 export default function LeadsPage() {
+    const [leads, setLeads] = useState<any[]>([]);
+    const [loading, setLoading] = useState(true);
+    const [error, setError] = useState("");
     const [activeTab, setActiveTab] = useState<TabFilter>("All");
-    const [selected, setSelected] = useState<Set<number>>(new Set());
+    const [selected, setSelected] = useState<Set<string>>(new Set());
     const [page, setPage] = useState(0);
 
-    // Header Filter State
     const [filterOpen, setFilterOpen] = useState(false);
     const [statusFilter, setStatusFilter] = useState<string[]>([]);
 
-    // Filtering Logic (Tab + Header Filter)
-    const filtered = useMemo(() => {
-        let data = MOCK_LEADS;
-
-        if (activeTab !== "All") {
-            data = data.filter((l: Lead) => l.status === activeTab);
+    const fetchLeads = useCallback(async (status?: string) => {
+        setLoading(true);
+        setError("");
+        try {
+            const queryStatus = status || (activeTab === "All" ? "" : activeTab);
+            const url = queryStatus ? `/leads?status=${queryStatus}` : "/leads";
+            const response = await api(url);
+            setLeads(response.data || []);
+        } catch (err: any) {
+            console.error("Error fetching leads:", err);
+            setError(err.message || "Failed to load leads.");
+        } finally {
+            setLoading(false);
         }
+    }, [activeTab]);
 
-        if (statusFilter.length > 0) {
-            data = data.filter((l: Lead) => statusFilter.includes(l.status));
+    useEffect(() => {
+        fetchLeads();
+    }, [fetchLeads]);
+
+    const handleStatusUpdate = async (leadId: string, newStatus: string) => {
+        try {
+            await api(`/leads/${leadId}/status`, {
+                method: "PATCH",
+                body: JSON.stringify({ status: newStatus }),
+            });
+            toast.success(`Status updated to ${newStatus}`);
+            // Update local state
+            setLeads((prev) =>
+                prev.map((l) => (l._id === leadId ? { ...l, status: newStatus } : l))
+            );
+        } catch (err: any) {
+            toast.error(err.message || "Failed to update status");
         }
+    };
 
-        return data;
-    }, [activeTab, statusFilter]);
-
-    // Reset page when filter changes
     useEffect(() => {
         setPage(0);
     }, [activeTab, statusFilter]);
 
-    const totalPages = Math.ceil(filtered.length / ROWS_PER_PAGE);
-    const paginated = filtered.slice(page * ROWS_PER_PAGE, (page + 1) * ROWS_PER_PAGE);
+    const totalPages = Math.ceil(leads.length / ROWS_PER_PAGE);
+    const paginated = leads.slice(page * ROWS_PER_PAGE, (page + 1) * ROWS_PER_PAGE);
 
     const allChecked =
-        paginated.length > 0 && paginated.every((l) => selected.has(l.id));
+        paginated.length > 0 && paginated.every((l) => selected.has(l._id));
 
     const toggleAll = () => {
         setSelected((prev) => {
             const next = new Set(prev);
             if (allChecked) {
-                paginated.forEach((l) => next.delete(l.id));
+                paginated.forEach((l) => next.delete(l._id));
             } else {
-                paginated.forEach((l) => next.add(l.id));
+                paginated.forEach((l) => next.add(l._id));
             }
             return next;
         });
     };
 
-    const toggleOne = (id: number) => {
+    const toggleOne = (id: string) => {
         setSelected((prev) => {
             const next = new Set(prev);
             next.has(id) ? next.delete(id) : next.add(id);
@@ -69,6 +93,14 @@ export default function LeadsPage() {
         setSelected(new Set());
     };
 
+    if (loading) {
+        return (
+            <div className="min-h-screen flex justify-center items-center">
+                <Loader2 className="w-8 h-8 animate-spin text-blue-600" />
+            </div>
+        );
+    }
+
     return (
         <div className="min-h-screen bg-[#F4F5F9] -mt-5">
             <div className="max-w-[980px] mx-auto px-6 py-9">
@@ -80,7 +112,6 @@ export default function LeadsPage() {
                     </h1>
 
                     <div className="flex items-center gap-2.5">
-                        {/* Filter Dropdown */}
                         <div className="relative">
                             <button
                                 onClick={() => setFilterOpen(!filterOpen)}
@@ -92,7 +123,7 @@ export default function LeadsPage() {
 
                             {filterOpen && (
                                 <div className="absolute right-0 mt-2 w-44 bg-white border border-gray-200 rounded-lg shadow-md p-3 z-50">
-                                    {["New", "Contacted", "Interested", "Not Interested"].map((status) => (
+                                    {STATUS_OPTIONS.map((status) => (
                                         <label key={status} className="flex items-center gap-2 text-[13px] text-gray-600 mb-2 cursor-pointer">
                                             <input
                                                 type="checkbox"
@@ -158,7 +189,7 @@ export default function LeadsPage() {
                                     <span className="text-[12px] font-semibold text-gray-500">Date</span>
                                 </th>
 
-                                {["Lead Name", "Phone Number", "Property", "Status", "Source"].map((col) => (
+                                {["Buyer Name", "Phone Number", "Property", "Status"].map((col) => (
                                     <th
                                         key={col}
                                         className="py-3 pr-4 text-left text-[12px] font-semibold text-gray-500 whitespace-nowrap"
@@ -173,7 +204,7 @@ export default function LeadsPage() {
                             {paginated.length > 0 ? (
                                 paginated.map((lead, i) => (
                                     <tr
-                                        key={`${lead.id}-${i}`}
+                                        key={lead._id}
                                         className={cn(
                                             "border-b border-gray-50 hover:bg-gray-50/60 transition-colors",
                                             i === paginated.length - 1 && "border-b-0"
@@ -182,35 +213,48 @@ export default function LeadsPage() {
                                         <td className="pl-4 py-3.5">
                                             <input
                                                 type="checkbox"
-                                                checked={selected.has(lead.id)}
-                                                onChange={() => toggleOne(lead.id)}
+                                                checked={selected.has(lead._id)}
+                                                onChange={() => toggleOne(lead._id)}
                                                 className="w-3.5 h-3.5 rounded border-gray-300 accent-blue-600 cursor-pointer"
                                             />
                                         </td>
                                         <td className="py-3.5 pr-4 text-[12.5px] text-gray-400 whitespace-nowrap">
-                                            {lead.date}
+                                            {new Date(lead.createdAt).toLocaleDateString()}
                                         </td>
                                         <td className="py-3.5 pr-4 text-[13px] font-bold text-gray-900 whitespace-nowrap">
-                                            {lead.name}
+                                            {lead.buyerName}
                                         </td>
                                         <td className="py-3.5 pr-4 text-[12.5px] text-gray-500 whitespace-nowrap">
-                                            {lead.phone}
+                                            {lead.buyerMobile}
                                         </td>
                                         <td className="py-3.5 pr-4 text-[12.5px] text-gray-500 whitespace-nowrap">
-                                            {lead.property}
+                                            {lead.propertyTitle}
                                         </td>
                                         <td className="py-3.5 pr-4">
-                                            <StatusBadge status={lead.status} />
-                                        </td>
-                                        <td className="py-3.5 pr-4 text-[12.5px] text-gray-500">
-                                            {lead.source}
+                                            <select
+                                                value={lead.status}
+                                                onChange={(e) => handleStatusUpdate(lead._id, e.target.value)}
+                                                className={cn(
+                                                    "text-[11px] font-bold px-2.5 py-1 rounded-full border-none outline-none cursor-pointer",
+                                                    lead.status === "New" && "bg-blue-50 text-blue-600",
+                                                    lead.status === "Contacted" && "bg-orange-50 text-orange-600",
+                                                    lead.status === "Interested" && "bg-green-50 text-green-600",
+                                                    lead.status === "Not Interested" && "bg-gray-100 text-gray-600"
+                                                )}
+                                            >
+                                                {STATUS_OPTIONS.map((opt) => (
+                                                    <option key={opt} value={opt}>
+                                                        {opt}
+                                                    </option>
+                                                ))}
+                                            </select>
                                         </td>
                                     </tr>
                                 ))
                             ) : (
                                 <tr>
-                                    <td colSpan={7} className="py-16 text-center text-[13px] text-gray-400">
-                                        No leads found
+                                    <td colSpan={6} className="py-16 text-center text-[13px] text-gray-400">
+                                        {error || "No leads found"}
                                     </td>
                                 </tr>
                             )}
@@ -243,4 +287,4 @@ export default function LeadsPage() {
             </div>
         </div>
     );
-}
+}

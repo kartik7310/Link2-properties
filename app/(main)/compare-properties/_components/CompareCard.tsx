@@ -1,85 +1,7 @@
-// "use client"
-
-// import { Button } from "@/components/ui/button"
-
-// export default function CompareCard({ property, remove }: any) {
-
-//     return (
-//         <div className="bg-white border rounded-lg shadow-sm">
-
-//             {/* Header */}
-//             <div className="p-4 border-b flex items-center justify-between">
-
-//                 <div className="flex items-center gap-2">
-//                     <input type="checkbox" checked readOnly />
-//                     <h3 className="font-medium text-sm">
-//                         {property.name}
-//                     </h3>
-//                 </div>
-
-//                 <button
-//                     onClick={() => remove(property.id)}
-//                     className="text-gray-400 text-sm"
-//                 >
-//                     ✕
-//                 </button>
-
-//             </div>
-
-
-//             {/* Image */}
-//             <div className="p-4">
-//                 <img
-//                     src={property.image}
-//                     className="w-full h-[150px] object-cover rounded"
-//                 />
-//             </div>
-
-
-//             {/* Details */}
-//             <div className="px-4 pb-4 space-y-3">
-
-//                 <div className="text-sm text-gray-600">
-//                     {property.location}
-//                 </div>
-
-//                 <div className="text-xs text-green-600 border rounded px-2 py-1 inline-block">
-//                     RERA Approved
-//                 </div>
-
-//                 <div className="text-sm text-gray-500">
-//                     {property.launch}
-//                 </div>
-
-//                 <div className="text-lg font-semibold">
-//                     {property.price}
-//                 </div>
-
-//                 <div className="text-sm text-gray-500">
-//                     {property.bhk}
-//                 </div>
-
-//                 <div className="text-sm text-gray-500">
-//                     {property.connectivity}
-//                 </div>
-
-//                 <div className="text-sm text-gray-500">
-//                     {property.nearby}
-//                 </div>
-
-//                 <Button className="w-full bg-red-600 hover:bg-red-700">
-//                     Book VC Call
-//                 </Button>
-
-//             </div>
-
-//         </div>
-//     )
-// }
 
 
 "use client"
-
+import { useRouter } from "next/navigation"
 import { Button } from "@/components/ui/button"
 import {
     MapPin,
@@ -92,6 +14,7 @@ import {
 } from "lucide-react"
 
 export default function CompareCard({ project, remove }: any) {
+    const router = useRouter()
 
     return (
 
@@ -233,7 +156,10 @@ export default function CompareCard({ project, remove }: any) {
             {/* Button */}
             <div className="p-4">
 
-                <Button className="w-full bg-red-600 hover:bg-red-700 py-5">
+                <Button
+                    onClick={() => router.push("/book-vc")}
+                    className="w-full bg-red-600 hover:bg-red-700 py-5"
+                >
                     Book VC Call
                 </Button>
 
