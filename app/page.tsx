@@ -51,7 +51,6 @@ export default function RootPage() {
               </div>
             )}
 
-            {/* Role Selection */}
             <FieldGroup className="flex flex-row gap-2">
               <button
                 type="button"
